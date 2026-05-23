@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lex Civilis · Obligaciones y Contratos · UADE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EBDD;
+  --paper-2:#F8F2E4;
+  --paper-3:#FBF6EA;
+  --ink:#0F1A2E;
+  --ink-2:#1F2A44;
+  --ink-soft:#3A4660;
+  --muted:#6B6357;
+  --gold:#A87B3C;
+  --gold-2:#C9A35F;
+  --gold-soft:#E5D3A8;
+  --burgundy:#7A1F2B;
+  --burgundy-2:#A22F3D;
+  --sage:#4F6B4A;
+  --sage-2:#6A8862;
+  --line:#D8CCB4;
+  --line-soft:#E6DDC8;
+  --shadow: 0 1px 0 rgba(15,26,46,.06), 0 8px 24px -12px rgba(15,26,46,.18);
+  --shadow-lg: 0 2px 0 rgba(15,26,46,.08), 0 24px 60px -20px rgba(15,26,46,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Newsreader', Georgia, serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(168,123,60,.06) 0%, transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(15,26,46,.04) 0%, transparent 45%),
+    repeating-linear-gradient(0deg, transparent 0, transparent 2px, rgba(15,26,46,.012) 2px, rgba(15,26,46,.012) 3px);
+}
+
+/* ---------- LAYOUT ---------- */
+.app{
+  display:grid;
+  grid-template-columns: 320px 1fr;
+  min-height:100vh;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  background: linear-gradient(180deg, #0F1A2E 0%, #18243F 100%);
+  color:var(--paper-2);
+  padding:32px 22px 40px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+  border-right:1px solid var(--ink);
+  box-shadow: inset -1px 0 0 rgba(201,163,95,.15);
+}
+.brand{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding-bottom:24px;
+  border-bottom:1px solid rgba(201,163,95,.25);
+  margin-bottom:24px;
+}
+.brand-mark{
+  width:46px;
+  height:46px;
+  border:1.5px solid var(--gold-2);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:22px;
+  color:var(--gold-2);
+  flex-shrink:0;
+  position:relative;
+}
+.brand-mark::after{
+  content:'';
+  position:absolute;
+  inset:3px;
+  border:0.5px solid rgba(201,163,95,.4);
+  border-radius:50%;
+}
+.brand-text h1{
+  font-family:'Fraunces', serif;
+  font-weight:500;
+  font-size:21px;
+  letter-spacing:-0.01em;
+  line-height:1.05;
+  color:var(--paper-2);
+}
+.brand-text h1 em{
+  font-style:italic;
+  font-weight:400;
+  color:var(--gold-2);
+}
+.brand-text p{
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(229,211,168,.6);
+  margin-top:6px;
+  font-family:'JetBrains Mono',monospace;
+}
+
+.search-box{
+  position:relative;
+  margin-bottom:24px;
+}
+.search-box input{
+  width:100%;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(201,163,95,.2);
+  color:var(--paper-2);
+  padding:11px 14px 11px 38px;
+  font-family:'Newsreader',serif;
+  font-size:14px;
+  border-radius:2px;
+  outline:none;
+  transition:.2s;
+}
+.search-box input:focus{
+  border-color:var(--gold-2);
+  background:rgba(255,255,255,.07);
+}
+.search-box::before{
+  content:'⌕';
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--gold-2);
+  font-size:18px;
+}
+
+.nav-section{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:rgba(229,211,168,.55);
+  margin:24px 0 10px;
+  padding-left:6px;
+}
+.nav-list{list-style:none}
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 12px;
+  margin-bottom:2px;
+  border-radius:3px;
+  cursor:pointer;
+  color:rgba(248,242,228,.78);
+  font-size:14.5px;
+  transition:all .15s;
+  border-left:2px solid transparent;
+  font-family:'Newsreader',serif;
+}
+.nav-item:hover{
+  background:rgba(201,163,95,.06);
+  color:var(--paper-2);
+}
+.nav-item.active{
+  background:rgba(201,163,95,.1);
+  color:var(--gold-2);
+  border-left-color:var(--gold-2);
+  font-weight:500;
+}
+.nav-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;
+  color:rgba(201,163,95,.5);
+  width:18px;
+  flex-shrink:0;
+}
+.nav-item.active .nav-num{color:var(--gold-2)}
+
+.sidebar-footer{
+  margin-top:32px;
+  padding-top:20px;
+  border-top:1px solid rgba(201,163,95,.15);
+  font-size:11px;
+  color:rgba(229,211,168,.4);
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:.04em;
+  line-height:1.6;
+}
+
+/* ---------- MAIN ---------- */
+.main{
+  padding:48px 56px 80px;
+  max-width:1100px;
+  width:100%;
+}
+
+.breadcrumb{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.breadcrumb span{color:var(--gold)}
+
+.page-title{
+  font-family:'Fraunces',serif;
+  font-weight:400;
+  font-size:54px;
+  line-height:1.02;
+  letter-spacing:-0.025em;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+.page-title em{
+  font-style:italic;
+  color:var(--gold);
+  font-weight:300;
+}
+.page-subtitle{
+  font-size:18px;
+  color:var(--ink-soft);
+  font-style:italic;
+  margin-bottom:32px;
+  max-width:680px;
+}
+
+/* Tabs */
+.tabs{
+  display:flex;
+  gap:0;
+  border-bottom:1px solid var(--line);
+  margin-bottom:36px;
+}
+.tab{
+  padding:14px 24px 14px 0;
+  margin-right:28px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+  cursor:pointer;
+  background:none;
+  border:none;
+  border-bottom:2px solid transparent;
+  position:relative;
+  top:1px;
+  transition:.15s;
+}
+.tab:hover{color:var(--ink)}
+.tab.active{
+  color:var(--ink);
+  border-bottom-color:var(--gold);
+  font-weight:500;
+}
+.tab-count{
+  color:var(--gold);
+  margin-left:6px;
+  font-size:10px;
+}
+
+/* ---------- CARDS / CONTENT ---------- */
+.concept-card{
+  background:var(--paper-3);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:32px 36px;
+  margin-bottom:24px;
+  box-shadow:var(--shadow);
+  position:relative;
+  transition:.2s;
+}
+.concept-card:hover{
+  box-shadow:var(--shadow-lg);
+  border-color:var(--gold-soft);
+}
+.concept-card::before{
+  content:'';
+  position:absolute;
+  top:0; left:0;
+  width:3px;
+  height:48px;
+  background:var(--gold);
+}
+
+.concept-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:20px;
+  margin-bottom:16px;
+}
+.concept-title{
+  font-family:'Fraunces',serif;
+  font-size:26px;
+  font-weight:500;
+  letter-spacing:-0.015em;
+  color:var(--ink);
+  line-height:1.15;
+}
+.concept-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  background:var(--gold-soft);
+  color:var(--ink-2);
+  border-radius:2px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+
+.concept-def{
+  font-size:17px;
+  line-height:1.62;
+  color:var(--ink-2);
+  margin-bottom:20px;
+}
+.concept-def strong{
+  color:var(--ink);
+  font-weight:600;
+  background: linear-gradient(180deg, transparent 68%, rgba(201,163,95,.32) 68%);
+  padding: 0 1px;
+}
+
+.concept-section{
+  margin-top:18px;
+  padding-top:18px;
+  border-top:1px dashed var(--line);
+}
+.concept-section-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.concept-section-label::before{
+  content:'';
+  width:14px;
+  height:1px;
+  background:var(--gold);
+}
+.concept-section p, .concept-section li{
+  font-size:15.5px;
+  line-height:1.6;
+  color:var(--ink-2);
+}
+.concept-section ul{
+  list-style:none;
+  padding-left:0;
+}
+.concept-section li{
+  padding:6px 0 6px 20px;
+  position:relative;
+}
+.concept-section li::before{
+  content:'§';
+  position:absolute;
+  left:0;
+  color:var(--gold);
+  font-family:'Fraunces',serif;
+  font-style:italic;
+}
+
+.example-box{
+  background:rgba(201,163,95,.08);
+  border-left:3px solid var(--gold);
+  padding:14px 18px;
+  margin-top:12px;
+  font-style:italic;
+  font-size:15.5px;
+  color:var(--ink-2);
+  border-radius:2px;
+}
+.example-box::before{
+  content:'Ej.';
+  font-family:'JetBrains Mono',monospace;
+  font-style:normal;
+  font-size:10px;
+  letter-spacing:.15em;
+  color:var(--gold);
+  font-weight:700;
+  margin-right:8px;
+  text-transform:uppercase;
+}
+
+.tip-box{
+  background:rgba(79,107,74,.08);
+  border-left:3px solid var(--sage);
+  padding:14px 18px;
+  margin-top:12px;
+  font-size:15px;
+  color:var(--ink-2);
+  border-radius:2px;
+}
+.tip-box::before{
+  content:'Truco';
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:.15em;
+  color:var(--sage);
+  font-weight:700;
+  margin-right:8px;
+  text-transform:uppercase;
+  display:block;
+  margin-bottom:4px;
+}
+
+.warn-box{
+  background:rgba(122,31,43,.06);
+  border-left:3px solid var(--burgundy);
+  padding:14px 18px;
+  margin-top:12px;
+  font-size:15px;
+  color:var(--ink-2);
+  border-radius:2px;
+}
+.warn-box::before{
+  content:'Ojo';
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:.15em;
+  color:var(--burgundy);
+  font-weight:700;
+  margin-right:8px;
+  text-transform:uppercase;
+  display:block;
+  margin-bottom:4px;
+}
+
+.article-cite{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  background:var(--ink);
+  color:var(--gold-2);
+  padding:3px 8px;
+  border-radius:2px;
+  letter-spacing:.05em;
+  margin-right:6px;
+  margin-bottom:6px;
+}
+
+/* ---------- FLASHCARDS ---------- */
+.flashcard-controls{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:24px;
+  padding:14px 20px;
+  background:var(--paper-3);
+  border:1px solid var(--line);
+  border-radius:3px;
+}
+.flashcard-counter{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:var(--ink-soft);
+  letter-spacing:.05em;
+}
+.flashcard-counter strong{color:var(--ink);font-weight:700}
+.flashcard-progress{
+  flex:1;
+  margin:0 24px;
+  height:4px;
+  background:var(--line);
+  border-radius:2px;
+  overflow:hidden;
+}
+.flashcard-progress-bar{
+  height:100%;
+  background:linear-gradient(90deg, var(--gold) 0%, var(--gold-2) 100%);
+  transition:width .3s;
+}
+
+.flashcard-wrap{
+  perspective:1600px;
+  margin-bottom:24px;
+}
+.flashcard{
+  position:relative;
+  width:100%;
+  min-height:340px;
+  transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.4,.0,.2,1);
+  cursor:pointer;
+}
+.flashcard.flipped{transform:rotateY(180deg)}
+.flashcard-face{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  background:var(--paper-3);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:48px 56px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  box-shadow:var(--shadow-lg);
+}
+.flashcard-face.back{
+  transform:rotateY(180deg);
+  background:linear-gradient(135deg, var(--paper-2) 0%, var(--paper-3) 100%);
+  border-color:var(--gold-soft);
+}
+.flashcard-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:16px;
+}
+.flashcard-front .flashcard-question{
+  font-family:'Fraunces',serif;
+  font-size:32px;
+  line-height:1.2;
+  font-weight:400;
+  letter-spacing:-0.015em;
+  color:var(--ink);
+}
+.flashcard-back .flashcard-answer{
+  font-size:17px;
+  line-height:1.6;
+  color:var(--ink-2);
+}
+.flashcard-back .flashcard-answer strong{color:var(--ink);font-weight:600}
+.flashcard-hint{
+  margin-top:24px;
+  font-size:12px;
+  font-family:'JetBrains Mono',monospace;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+}
+
+.flashcard-nav{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+}
+.btn{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  padding:12px 24px;
+  border:1px solid var(--line);
+  background:var(--paper-3);
+  color:var(--ink-2);
+  cursor:pointer;
+  border-radius:2px;
+  transition:.15s;
+  font-weight:500;
+}
+.btn:hover:not(:disabled){
+  background:var(--ink);
+  color:var(--paper-2);
+  border-color:var(--ink);
+}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-primary{
+  background:var(--ink);
+  color:var(--paper-2);
+  border-color:var(--ink);
+}
+.btn-primary:hover:not(:disabled){
+  background:var(--gold);
+  border-color:var(--gold);
+}
+.btn-gold{
+  background:var(--gold);
+  color:var(--paper-2);
+  border-color:var(--gold);
+}
+.btn-gold:hover:not(:disabled){
+  background:var(--ink);
+  border-color:var(--ink);
+}
+
+/* ---------- QUIZ ---------- */
+.quiz-intro{
+  background:var(--paper-3);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:40px 44px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+.quiz-intro h3{
+  font-family:'Fraunces',serif;
+  font-size:32px;
+  font-weight:400;
+  margin-bottom:12px;
+  letter-spacing:-0.02em;
+}
+.quiz-intro h3 em{font-style:italic;color:var(--gold)}
+.quiz-intro p{
+  color:var(--ink-soft);
+  margin-bottom:24px;
+  font-size:16px;
+}
+.quiz-stats{
+  display:flex;
+  justify-content:center;
+  gap:32px;
+  margin:24px 0;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.15em;
+  color:var(--muted);
+}
+.quiz-stats strong{
+  display:block;
+  font-size:28px;
+  font-family:'Fraunces',serif;
+  color:var(--gold);
+  font-weight:400;
+  letter-spacing:-0.02em;
+  margin-bottom:2px;
+}
+
+.quiz-question{
+  background:var(--paper-3);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:32px 36px;
+  margin-bottom:24px;
+  box-shadow:var(--shadow);
+}
+.quiz-q-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:10px;
+}
+.quiz-q-text{
+  font-family:'Fraunces',serif;
+  font-size:23px;
+  line-height:1.3;
+  font-weight:500;
+  color:var(--ink);
+  margin-bottom:24px;
+  letter-spacing:-0.01em;
+}
+.quiz-options{display:flex;flex-direction:column;gap:10px}
+.quiz-option{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:14px 18px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:3px;
+  cursor:pointer;
+  transition:.15s;
+  font-size:15.5px;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+.quiz-option:hover:not(.disabled){
+  background:var(--paper);
+  border-color:var(--gold);
+  transform:translateX(2px);
+}
+.quiz-option.disabled{cursor:default}
+.quiz-letter{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  font-weight:700;
+  width:24px;
+  height:24px;
+  background:var(--ink);
+  color:var(--gold-2);
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  flex-shrink:0;
+  margin-top:1px;
+}
+.quiz-option.correct{
+  background:rgba(79,107,74,.12);
+  border-color:var(--sage);
+}
+.quiz-option.correct .quiz-letter{
+  background:var(--sage);
+  color:var(--paper-2);
+}
+.quiz-option.wrong{
+  background:rgba(122,31,43,.08);
+  border-color:var(--burgundy);
+}
+.quiz-option.wrong .quiz-letter{
+  background:var(--burgundy);
+  color:var(--paper-2);
+}
+.quiz-explain{
+  margin-top:18px;
+  padding:16px 20px;
+  background:rgba(15,26,46,.04);
+  border-left:3px solid var(--ink);
+  border-radius:2px;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--ink-2);
+}
+.quiz-explain strong{
+  display:block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.15em;
+  color:var(--ink);
+  margin-bottom:6px;
+  font-weight:700;
+}
+
+.quiz-actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:24px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+}
+.quiz-score{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:var(--ink-soft);
+  letter-spacing:.05em;
+}
+.quiz-score strong{
+  font-family:'Fraunces',serif;
+  font-size:20px;
+  color:var(--gold);
+  font-weight:500;
+}
+
+.quiz-result{
+  text-align:center;
+  padding:48px;
+  background:linear-gradient(135deg, var(--paper-3) 0%, var(--paper-2) 100%);
+  border:1px solid var(--gold-soft);
+  border-radius:6px;
+  box-shadow:var(--shadow-lg);
+}
+.quiz-result h3{
+  font-family:'Fraunces',serif;
+  font-size:40px;
+  font-weight:400;
+  margin-bottom:8px;
+  letter-spacing:-0.025em;
+}
+.quiz-result h3 em{font-style:italic;color:var(--gold)}
+.quiz-result-score{
+  font-family:'Fraunces',serif;
+  font-size:72px;
+  font-weight:300;
+  color:var(--ink);
+  letter-spacing:-0.04em;
+  line-height:1;
+  margin:20px 0;
+}
+.quiz-result-score span{color:var(--gold)}
+.quiz-result p{
+  color:var(--ink-soft);
+  margin-bottom:24px;
+  font-size:17px;
+  font-style:italic;
+}
+
+/* ---------- SEARCH RESULTS ---------- */
+.search-result{
+  padding:16px 20px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  margin-bottom:8px;
+  background:var(--paper-3);
+  cursor:pointer;
+  transition:.15s;
+}
+.search-result:hover{
+  border-color:var(--gold);
+  background:var(--paper-2);
+}
+.search-result-cat{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.15em;
+  color:var(--gold);
+  margin-bottom:4px;
+}
+.search-result-title{
+  font-family:'Fraunces',serif;
+  font-size:18px;
+  color:var(--ink);
+  margin-bottom:4px;
+  font-weight:500;
+}
+.search-result-snippet{
+  font-size:14px;
+  color:var(--ink-soft);
+  line-height:1.5;
+}
+
+/* ---------- MISC ---------- */
+.divider{
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent);
+  margin:40px 0;
+}
+.divider-ornament{
+  text-align:center;
+  margin:40px 0;
+  color:var(--gold);
+  font-family:'Fraunces',serif;
+  font-size:24px;
+  font-style:italic;
+  letter-spacing:.5em;
+}
+
+.intro-hero{
+  background: linear-gradient(135deg, var(--paper-3) 0%, var(--paper-2) 100%);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:48px 52px;
+  margin-bottom:32px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.intro-hero::before{
+  content:'';
+  position:absolute;
+  right:-40px;
+  top:-40px;
+  width:200px;
+  height:200px;
+  border:1px solid var(--gold-soft);
+  border-radius:50%;
+  opacity:.5;
+}
+.intro-hero::after{
+  content:'';
+  position:absolute;
+  right:-20px;
+  top:-20px;
+  width:160px;
+  height:160px;
+  border:0.5px solid var(--gold);
+  border-radius:50%;
+  opacity:.3;
+}
+.intro-hero h2{
+  font-family:'Fraunces',serif;
+  font-size:42px;
+  font-weight:400;
+  line-height:1.05;
+  letter-spacing:-0.025em;
+  margin-bottom:16px;
+}
+.intro-hero h2 em{font-style:italic;color:var(--gold)}
+.intro-hero p{
+  font-size:18px;
+  line-height:1.55;
+  color:var(--ink-soft);
+  max-width:640px;
+  margin-bottom:24px;
+}
+.intro-hero .quote{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:15px;
+  color:var(--gold);
+  border-left:2px solid var(--gold);
+  padding-left:16px;
+  max-width:480px;
+}
+
+.module-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:16px;
+  margin-bottom:32px;
+}
+.module-tile{
+  background:var(--paper-3);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:24px;
+  cursor:pointer;
+  transition:.2s;
+  position:relative;
+  box-shadow:var(--shadow);
+}
+.module-tile:hover{
+  border-color:var(--gold);
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-lg);
+}
+.module-tile-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--gold);
+  letter-spacing:.15em;
+  margin-bottom:8px;
+}
+.module-tile-title{
+  font-family:'Fraunces',serif;
+  font-size:21px;
+  font-weight:500;
+  margin-bottom:6px;
+  color:var(--ink);
+  letter-spacing:-0.01em;
+  line-height:1.15;
+}
+.module-tile-desc{
+  font-size:13.5px;
+  color:var(--ink-soft);
+  line-height:1.45;
+  font-style:italic;
+}
+.module-tile-meta{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;
+  color:var(--muted);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  display:flex;
+  justify-content:space-between;
+}
+
+.kbd{
+  display:inline-block;
+  padding:2px 7px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:3px;
+  color:var(--ink);
+  box-shadow:0 1px 0 var(--line);
+}
+
+@media (max-width: 880px){
+  .app{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed;
+    transform:translateX(-100%);
+    z-index:100;
+    transition:transform .3s;
+    width:280px;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .main{padding:24px 20px 60px}
+  .page-title{font-size:38px}
+  .intro-hero{padding:28px 24px}
+  .intro-hero h2{font-size:30px}
+  .concept-card{padding:22px 20px}
+  .flashcard-face{padding:32px 24px}
+  .flashcard-front .flashcard-question{font-size:24px}
+}
+
+.mobile-toggle{
+  display:none;
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  width:54px;
+  height:54px;
+  background:var(--ink);
+  color:var(--gold-2);
+  border:1px solid var(--gold);
+  border-radius:50%;
+  z-index:99;
+  font-size:22px;
+  cursor:pointer;
+  box-shadow:var(--shadow-lg);
+}
+@media (max-width:880px){.mobile-toggle{display:block}}
+
+/* Animations */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.fade-in{animation:fadeUp .4s ease-out backwards}
+.fade-in:nth-child(2){animation-delay:.05s}
+.fade-in:nth-child(3){animation-delay:.1s}
+.fade-in:nth-child(4){animation-delay:.15s}
+.fade-in:nth-child(5){animation-delay:.2s}
+.fade-in:nth-child(6){animation-delay:.25s}
+
+/* table */
+.def-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:16px 0;
+  font-size:14.5px;
+}
+.def-table th{
+  text-align:left;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--gold);
+  padding:10px 14px;
+  background:var(--ink);
+  border-bottom:1px solid var(--ink);
+}
+.def-table th:first-child{border-radius:3px 0 0 0}
+.def-table th:last-child{border-radius:0 3px 0 0}
+.def-table td{
+  padding:12px 14px;
+  border-bottom:1px solid var(--line);
+  color:var(--ink-2);
+  vertical-align:top;
+}
+.def-table tr:last-child td{border-bottom:none}
+.def-table td:first-child{
+  font-weight:600;
+  color:var(--ink);
+  width:30%;
+}
+
+/* mind map style */
+.mindmap{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:20px 24px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:4px;
+  margin-top:14px;
+  font-family:'Newsreader',serif;
+}
+.mindmap-item{
+  padding-left:24px;
+  position:relative;
+  font-size:15px;
+  color:var(--ink-2);
+  line-height:1.5;
+  padding:4px 0 4px 24px;
+}
+.mindmap-item::before{
+  content:'→';
+  position:absolute;
+  left:0;
+  color:var(--gold);
+  font-weight:500;
+}
+.mindmap-item.sub{padding-left:48px;color:var(--ink-soft);font-size:14.5px}
+.mindmap-item.sub::before{content:'•';left:24px}
+.mindmap-item strong{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+
+<button class="mobile-toggle" id="mobileToggle">☰</button>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">L</div>
+      <div class="brand-text">
+        <h1>Lex <em>Civilis</em></h1>
+        <p>Oblig · Contratos</p>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Buscar concepto, art, tema…">
+    </div>
+
+    <div class="nav-section">Unidades</div>
+    <ul class="nav-list" id="navList"></ul>
+
+    <div class="sidebar-footer">
+      <div>UADE · Obligaciones y Contratos</div>
+      <div style="margin-top:4px;color:rgba(201,163,95,.4)">CCyCN · Ley 24.240</div>
+      <div style="margin-top:10px">
+        <span class="kbd">←</span> <span class="kbd">→</span> nav · <span class="kbd">␣</span> flip
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+// ============================================================
+// CONTENIDO COMPLETO - OBLIGACIONES Y CONTRATOS UADE
+// ============================================================
+const MODULES = [
+{
+  id: 'obligaciones',
+  title: 'La Obligación',
+  titleItalic: 'jurídica',
+  subtitle: 'Definición, elementos, fuentes y dinámica del vínculo entre acreedor y deudor.',
+  concepts: [
+    {
+      title: 'Relación jurídica patrimonial',
+      tag: 'Base teórica',
+      def: 'Las <strong>relaciones jurídicas</strong> se dividen en <strong>patrimoniales</strong> (contenido económico) y <strong>extrapatrimoniales</strong> (sin valor económico directo).',
+      sections: [
+        {label: 'Patrimoniales', items: ['<strong>Derechos creditorios</strong>: vínculo entre dos sujetos. Una persona debe algo (dinero, servicio) a otra. Acá nace la obligación.', '<strong>Derechos reales</strong>: vínculo entre sujeto y cosa (propiedad sobre auto, casa, etc.).']},
+        {label: 'Extrapatrimoniales', items: ['<strong>Derechos de la personalidad</strong>: vida, dignidad, imagen. Si los dañan, indemnización económica.', '<strong>Derechos de familia</strong>: matrimonio, adopción, filiación. Pueden generar deberes económicos (alimentos).']}
+      ],
+      example: 'Si alguien te debe USD 10.000, sos el acreedor y esa persona el deudor. Es un derecho creditorio.',
+      tip: 'Obligación = relación jurídica PATRIMONIAL. Si no hay valor económico, no es obligación en sentido técnico.'
+    },
+    {
+      title: 'Definición de obligación',
+      tag: 'Concepto clave',
+      def: 'La obligación es una <strong>relación jurídica</strong> en virtud de la cual el <strong>acreedor</strong> tiene derecho a exigir del <strong>deudor</strong> una <strong>prestación</strong> destinada a satisfacer un interés lícito y, ante el incumplimiento, a obtener forzadamente la satisfacción de dicho interés.',
+      sections: [
+        {label: 'La prestación puede ser', items: ['<strong>De dar</strong> — entrega de una cosa (un cuadro, una casa).', '<strong>De hacer</strong> — realización de una conducta (un arreglo, una instalación).', '<strong>De no hacer</strong> — abstención lícita (no viajar a un país determinado).']},
+        {label: 'Ante el incumplimiento', items: ['<strong>Ejecución forzada</strong>: por la fuerza, vía juicio. Foco en el patrimonio, no sobre la persona.', '<strong>Ejecución por otro a costa del deudor</strong>: tercero cumple y el deudor reembolsa.', '<strong>Indemnización sustitutiva</strong>: contravalor dinerario cuando ya no se puede cumplir en especie.']}
+      ],
+      example: 'Encargás catering para el 13/12 a las 13 hs. El cocinero no aparece. Podés: forzarlo a cumplir, contratar a otro y cobrarle, o pedir indemnización.',
+      tip: 'Memorizá la definición — entra como pregunta directa en parcial. Tiene 4 piezas: relación jurídica + acreedor exige + prestación lícita + mecanismos legales ante incumplimiento.'
+    },
+    {
+      title: 'Elementos de la obligación',
+      tag: 'Estructura',
+      def: 'Toda obligación tiene <strong>cuatro elementos</strong>. Si falta uno, no hay obligación.',
+      sections: [
+        {label: 'Los cuatro', items: ['<strong>Sujetos</strong>: activo (acreedor) y pasivo (deudor).', '<strong>Objeto</strong>: la prestación. Responde al "qué". Lícito, posible y con valor económico.', '<strong>Vínculo</strong>: lo que los une. Le da al acreedor la facultad de demandar.', '<strong>Fuente</strong>: hecho antecedente externo. Art. 726: no hay obligación sin causa.']}
+      ],
+      tip: 'Regla mnemotécnica: <strong>S-O-V-F</strong> — Sujetos, Objeto, Vínculo, Fuente.'
+    },
+    {
+      title: 'Fuentes de la obligación',
+      tag: 'De dónde nacen',
+      def: 'Las <strong>fuentes</strong> son las formas por las que una persona queda obligada legalmente.',
+      sections: [
+        {label: 'Las 8 fuentes', items: [
+          '<strong>Contrato</strong> — acto jurídico bilateral patrimonial. Ej., compraventa.',
+          '<strong>Hecho ilícito</strong> — acto ilegal que causa daño. <em>Delitos</em> (dolo) y <em>cuasidelitos</em> (culpa).',
+          '<strong>Voluntad unilateral</strong> — una sola persona se obliga. Ej., testamento, promesa pública de recompensa.',
+          '<strong>Cuasicontrato</strong> — responsabilidad precontractual: retirarse de tratativas de mala fe.',
+          '<strong>Abuso del derecho</strong> — arts. 9-12 CCyCN.',
+          '<strong>Enriquecimiento sin causa</strong> — obligación de restituir.',
+          '<strong>Obligaciones ex-lege</strong> — directamente de la ley (alimentos, impuestos).',
+          '<strong>Gestión de negocios / empleo útil</strong> — arts. 1781, 1785, 1791.'
+        ]}
+      ],
+      example: 'Te llegan 2 palos a tu cuenta sin causa. Tenés que devolverlos — enriquecimiento sin causa.',
+      tip: 'También están los <strong>actos abstractos</strong>: títulos desvinculados de su causa (cheques, pagarés, letras de cambio).'
+    }
+  ],
+  flashcards: [
+    {q: '¿Qué es una obligación?', a: 'Relación jurídica donde el acreedor tiene derecho a exigir del deudor una prestación destinada a satisfacer un interés lícito y, ante el incumplimiento, obtener forzadamente esa satisfacción.'},
+    {q: '¿Cuáles son los 4 elementos de la obligación?', a: 'Sujetos (acreedor y deudor), Objeto (la prestación), Vínculo (lo que los une, permite demandar) y Fuente (hecho antecedente que la origina). S-O-V-F.'},
+    {q: 'Tipos de prestación', a: 'De DAR (entregar cosa), de HACER (realizar actividad) y de NO HACER (abstención lícita).'},
+    {q: '¿Qué dice el art. 726 CCyCN?', a: 'No hay obligación sin causa — toda obligación necesita una fuente que le dé origen.'},
+    {q: 'Diferencia entre delito y cuasidelito', a: 'Delito = hecho ilícito cometido con DOLO (intención). Cuasidelito = cometido con CULPA (negligencia, imprudencia).'},
+    {q: '¿Qué es el enriquecimiento sin causa?', a: 'Cuando alguien se beneficia económicamente a costa de otro sin razón legal. Genera obligación de restituir.'},
+    {q: '¿Qué son las obligaciones ex-lege?', a: 'Las que nacen directamente de la ley (alimentos, impuestos, tasas, contribuciones).'},
+    {q: 'Mecanismos ante el incumplimiento', a: '1) Ejecución forzada (vía judicial), 2) Ejecución por otro a costa del deudor, 3) Indemnización sustitutiva.'}
+  ],
+  quiz: [
+    {q: '¿Cuál de estos NO es un elemento esencial de la obligación?', opts: ['Sujetos', 'Objeto', 'Forma escrita', 'Fuente'], correct: 2, explain: 'Los elementos son: sujetos, objeto, vínculo y fuente. La forma escrita NO es un elemento esencial.'},
+    {q: 'Un albañil se compromete a pintar tu casa. La prestación es:', opts: ['De dar', 'De hacer', 'De no hacer', 'Obligación natural'], correct: 1, explain: 'Pintar es realizar una actividad — prestación DE HACER.'},
+    {q: 'Si firmás un contrato de no abrir un local competidor en 5km, esa prestación es:', opts: ['De dar', 'De hacer', 'De no hacer', 'De abstención penal'], correct: 2, explain: 'Es DE NO HACER: abstención de un hecho lícito.'},
+    {q: 'El sujeto activo de la obligación es:', opts: ['Quien debe cumplir', 'Quien tiene derecho a exigir', 'Quien fija el plazo', 'El juez'], correct: 1, explain: 'El sujeto activo es el ACREEDOR. El sujeto pasivo es el DEUDOR.'},
+    {q: '¿Cuál es la fuente cuando una empresa rompe negociaciones de mala fe?', opts: ['Contrato', 'Hecho ilícito', 'Cuasicontrato (responsabilidad precontractual)', 'Voluntad unilateral'], correct: 2, explain: 'Cuasicontrato: responsabilidad precontractual por retirarse de mala fe de las tratativas.'},
+    {q: 'La obligación de alimentos de los padres a los hijos nace de:', opts: ['Un contrato familiar', 'La voluntad unilateral', 'La ley (obligación ex-lege)', 'El enriquecimiento sin causa'], correct: 2, explain: 'Es una obligación EX-LEGE: nace directamente de la ley por el parentesco.'},
+    {q: 'La ejecución forzada tiene como límite:', opts: ['Que el deudor sea solvente', 'Que se enfoque en el patrimonio, no en la integridad psicofísica', 'Que pasen 60 días', 'Que el acreedor no sea pariente'], correct: 1, explain: 'La ejecución recae sobre el PATRIMONIO del deudor, no sobre su persona.'}
+  ]
+},
+{
+  id: 'pago-mora',
+  title: 'Pago, Mora',
+  titleItalic: 'y extinción',
+  subtitle: 'Cumplimiento, retraso imputable, modos de extinguir obligaciones.',
+  concepts: [
+    {
+      title: 'El pago',
+      tag: 'Art. 865 CCyCN',
+      def: 'El <strong>pago</strong> es el cumplimiento de la prestación que constituye el objeto de la obligación. Es un <strong>acto jurídico unilateral</strong>.',
+      sections: [
+        {label: 'Los 4 puntos del pago', items: ['<strong>Lugar</strong>: donde se pactó.', '<strong>Puntual</strong>: en la fecha pactada.', '<strong>Idéntico</strong>: lo mismo que prometí (no doy un caniche si prometí un termo).', '<strong>Íntegro</strong>: completo, no en partes.']}
+      ],
+      tip: 'Regla nemónica: <strong>L-P-I-I</strong>.'
+    },
+    {
+      title: 'Mora del deudor',
+      tag: 'Arts. 886-888',
+      def: 'La <strong>mora</strong> es el retraso imputable en cumplir. Requiere: demora + culpa del deudor + constitución en mora.',
+      sections: [
+        {label: '¿Cuándo entra en mora?', items: [
+          '<strong>Plazo determinado</strong>: mora AUTOMÁTICA. Vencía el 13/12 a las 13 hs y no cumple → ya está en mora.',
+          '<strong>Plazo tácito o incierto</strong>: NO es automática. El acreedor debe <em>interpelar</em>.',
+          '<strong>Plazo indeterminado</strong>: no entra en mora hasta que el juez fije fecha.'
+        ]},
+        {label: 'Requisitos de la interpelación', items: ['Exigencia imperativa.', 'Apropiada y coercitiva.', 'De cumplimiento posible y razonable.', 'Con indicación de tiempo y lugar.', 'Cooperación del acreedor.']}
+      ],
+      example: 'Modelo: "Por la presente intimo a usted a que en 48 horas pague la suma de $X bajo apercibimiento de iniciar acciones legales. Queda usted en mora."',
+      warn: 'Para EXIMIRSE (art. 888), el deudor debe probar que la mora no le es imputable.'
+    },
+    {
+      title: 'Efectos de la mora del deudor',
+      tag: 'Consecuencias',
+      def: 'Cuando el deudor entra en mora se activan tres efectos.',
+      sections: [
+        {label: 'Los 3 efectos', items: [
+          '<strong>Daños y perjuicios</strong>: demandable por los daños.',
+          '<strong>Intereses moratorios</strong>: en obligaciones dinerarias.',
+          '<strong>Asunción de riesgos</strong>: responsable incluso por FUERZA MAYOR.'
+        ]},
+        {label: '¿Cuándo se extingue la mora?', items: ['Cuando el deudor paga.', 'Si el acreedor renuncia a los efectos.', 'Si cumplir es imposible por razón externa (paga daño moratorio).']}
+      ],
+      tip: 'Si al acreedor le sirve el cumplimiento tardío, la mora es <strong>irrelevante</strong>.'
+    },
+    {
+      title: 'Mora del acreedor',
+      tag: 'También existe',
+      def: 'El <strong>acreedor</strong> entra en mora si impide o rechaza injustificadamente el pago.',
+      sections: [
+        {label: 'Requisitos', items: ['Falta de cooperación del acreedor.', 'Imputable al acreedor.', 'Ofrecimiento real de pago + negativa injustificada.']},
+        {label: 'Efectos', items: ['Responsable por daños del deudor (gastos de depósito).', 'Los riesgos pasan al acreedor.', 'Suspensión de intereses compensatorios.', 'Si la cosa se pierde después, el deudor queda liberado.']}
+      ],
+      example: 'No le atendés la puerta al catering a propósito → mora del acreedor. Fuiste a urgencias al hospital y traés certificado → no hay mora.'
+    },
+    {
+      title: 'Pago por consignación',
+      tag: 'Salida del deudor',
+      def: 'Si el acreedor rechaza injustificadamente el pago, el deudor puede <strong>consignar</strong>.',
+      sections: [
+        {label: 'Tipos', items: [
+          '<strong>Judicial</strong>: a disposición del juez. Si es dinero, cuenta del juzgado. Si es cosa, deja las llaves. Si es perecedero, el juez puede ejecutarlo.',
+          '<strong>Extrajudicial</strong>: solo para dinero. Deja el dinero con un escribano.'
+        ]}
+      ]
+    },
+    {
+      title: 'Modos extintivos de las obligaciones',
+      tag: '10 formas',
+      def: 'Maneras de extinguir una obligación, además del pago normal.',
+      sections: [
+        {label: 'Los 10 modos', items: [
+          '<strong>Pago</strong>: cumplimiento normal.',
+          '<strong>Dación en pago</strong>: sustituís la prestación. Requiere consentimiento del acreedor.',
+          '<strong>Novación</strong>: reemplazás la obligación por una nueva.',
+          '<strong>Transacción</strong>: acuerdo bilateral patrimonial para resolver. SIEMPRE por escrito.',
+          '<strong>Renuncia de derechos</strong>: unilateral. Puede ser gratuita u onerosa.',
+          '<strong>Remisión de deudas</strong>: el acreedor perdona. SIEMPRE gratuita.',
+          '<strong>Compensación</strong>: dos personas acreedor-deudor recíproco. Hasta el monto menor.',
+          '<strong>Confusión</strong>: una persona es simultáneamente acreedor y deudor.',
+          '<strong>Imposibilidad de cumplimiento</strong>: por causa externa.',
+          '<strong>Prescripción liberatoria</strong>: si no se reclama en plazo legal.'
+        ]}
+      ],
+      example: 'Compensación: te debo $1000, vos me debés $400. Después: te debo $600.',
+      tip: '<strong>Renuncia</strong> puede ser onerosa, <strong>remisión</strong> SIEMPRE es gratuita.'
+    }
+  ],
+  flashcards: [
+    {q: '¿Qué dice el art. 865 CCyCN?', a: 'Pago es el cumplimiento de la prestación que constituye el objeto de la obligación.'},
+    {q: 'Los 4 puntos del pago', a: 'Lugar, Puntual, Idéntico, Íntegro (L-P-I-I).'},
+    {q: '¿Cuándo es automática la mora?', a: 'Con plazo DETERMINADO. Plazo tácito o incierto: hace falta interpelación. Plazo indeterminado: lo fija el juez.'},
+    {q: '¿Qué es la interpelación?', a: 'Aviso formal del acreedor al deudor exigiendo cumplimiento. Imperativa, apropiada, coercitiva, posible, con tiempo y lugar.'},
+    {q: '3 efectos de la mora del deudor', a: '1) Daños y perjuicios. 2) Intereses moratorios. 3) Asunción de riesgos (incluso por fuerza mayor).'},
+    {q: 'Diferencia entre dación en pago y novación', a: 'Dación: sustituís la prestación pero la obligación se extingue al pagar. Novación: reemplazás la obligación entera por una nueva.'},
+    {q: 'Diferencia entre renuncia y remisión', a: 'Renuncia: el acreedor abandona el derecho, puede ser gratuita U onerosa. Remisión: perdona la deuda, SIEMPRE gratuita.'},
+    {q: '¿Qué es la confusión?', a: 'Una persona es simultáneamente acreedor y deudor (ej., heredás una deuda que tenías con el fallecido).'},
+    {q: '¿Qué es la compensación?', a: 'Dos personas son acreedor y deudor recíprocos. Las deudas se extinguen hasta el monto MENOR.'},
+    {q: 'Consignación judicial vs extrajudicial', a: 'Judicial: ante un juez (cualquier prestación). Extrajudicial: ante escribano, SOLO para dinero.'}
+  ],
+  quiz: [
+    {q: 'Te comprometiste a entregar catering el 13/12 a las 13:00. No cumplís. ¿Necesita interpelarte?', opts: ['Sí, siempre', 'No, mora automática por plazo determinado', 'Solo si lo pacta', 'Solo si el juez autoriza'], correct: 1, explain: 'Plazo determinado = mora AUTOMÁTICA (art. 886).'},
+    {q: 'El deudor está en mora y la cosa se pierde por fuerza mayor. ¿Responde?', opts: ['No, fuerza mayor lo exime', 'Sí, responde aunque sea fuerza mayor', 'Solo si pagó seguros', 'Depende del juez'], correct: 1, explain: 'Efecto de la mora: el deudor asume riesgos INCLUSO por fuerza mayor.'},
+    {q: 'Pacto pagar $50.000 con un cuadro. El acreedor acepta. Es:', opts: ['Novación', 'Dación en pago', 'Compensación', 'Remisión'], correct: 1, explain: 'Dación en pago: sustitución de la prestación con consentimiento del acreedor.'},
+    {q: 'Heredás una deuda que tenías con tu tío fallecido. Se extingue por:', opts: ['Compensación', 'Prescripción', 'Confusión', 'Novación'], correct: 2, explain: 'Confusión: misma persona reúne acreedor y deudor.'},
+    {q: 'El acreedor rechaza sin razón un pago en dinero. El deudor puede consignar:', opts: ['Solo judicialmente', 'Judicial o extrajudicialmente (ante escribano)', 'Solo si es más de $100.000', 'Nunca'], correct: 1, explain: 'En dinero, ambas vías: judicial o extrajudicial (escribano).'},
+    {q: 'Te debo $1000, vos me debés $400. Por compensación:', opts: ['Ambas deudas se extinguen', 'Te debo $600 (hasta el monto menor)', 'Vos me debés $600', 'Nada cambia sin acuerdo'], correct: 1, explain: 'Compensación: se extinguen hasta el monto MENOR. Quedan $600.'},
+    {q: 'La transacción como modo extintivo:', opts: ['Unilateral y verbal', 'Bilateral, patrimonial y SIEMPRE por escrito', 'Gratuita siempre', 'Solo del acreedor'], correct: 1, explain: 'La transacción es un CONTRATO: bilateral, patrimonial, escrito.'}
+  ]
+},
+{
+  id: 'responsabilidad-civil',
+  title: 'Responsabilidad',
+  titleItalic: 'civil',
+  subtitle: 'Cuándo respondés económicamente por el daño causado a otro. Los 4 elementos.',
+  concepts: [
+    {
+      title: '¿Qué es la responsabilidad civil?',
+      tag: 'Concepto',
+      def: 'Obligación de <strong>responder económicamente</strong> por el daño causado a otro.',
+      sections: [
+        {label: 'Surge de dos formas', items: ['<strong>Incumplimiento contractual</strong>: no cumplís lo acordado.', '<strong>Hecho ilícito</strong>: hacés algo mal y causa daño.']}
+      ],
+      tip: 'Paradigma moderno: importa el daño injustamente SUFRIDO por la víctima, no el ocasionado por el ofensor. Foco en resarcir, no castigar.',
+      warn: 'Excepción: el <strong>daño punitivo</strong> sí busca castigar al proveedor.'
+    },
+    {
+      title: 'Los 4 elementos',
+      tag: 'Configuración',
+      def: 'Necesitás acreditar <strong>los 4</strong>. Si falta uno, no hay responsabilidad civil.',
+      sections: [
+        {label: 'Los cuatro', items: [
+          '<strong>1) Antijuridicidad</strong> — acción u omisión que viola la ley y causa daño.',
+          '<strong>2) Daño resarcible</strong> — lesión a un interés jurídicamente protegido.',
+          '<strong>3) Relación de causalidad</strong> — nexo causal entre conducta y daño.',
+          '<strong>4) Factor de atribución</strong> — el criterio para considerarte responsable.'
+        ]}
+      ],
+      tip: 'Regla mnemotécnica: <strong>A-D-C-F</strong>.'
+    },
+    {
+      title: '1) Antijuridicidad',
+      tag: 'Elemento 1',
+      def: 'Acción u omisión que <strong>viola la ley</strong> y causa daño.',
+      sections: [
+        {label: 'Eximentes', items: [
+          '<strong>Ejercicio de un derecho</strong> (embargar a otro).',
+          '<strong>Legítima defensa</strong>: proporcionalidad, agresión actual o inminente, no provocada.',
+          '<strong>Estado de necesidad</strong>: causar daño menor para evitar uno mayor.'
+        ]}
+      ],
+      example: 'Incumplir un contrato es antijurídico. Causar un accidente por imprudencia, también.'
+    },
+    {
+      title: '2) Daño resarcible',
+      tag: 'Art. 1739',
+      def: 'Detrimento, perjuicio, dolor o molestia, <strong>patrimonial o extrapatrimonial</strong>.',
+      sections: [
+        {label: 'Requisitos (art. 1739)', items: [
+          '<strong>Directo o indirecto</strong>.',
+          '<strong>Actual o futuro</strong>.',
+          '<strong>Cierto</strong> — sin dudas de su existencia.',
+          '<strong>Subsistente</strong> — no reparado naturalmente.'
+        ]}
+      ]
+    },
+    {
+      title: 'Rubros indemnizatorios',
+      tag: 'Qué se reclama',
+      def: 'Cómo se clasifican los daños.',
+      sections: [
+        {label: 'Patrimoniales ($)', items: [
+          '<strong>Daño emergente</strong> — todo lo que SALE del bolsillo. Ej., gastos médicos.',
+          '<strong>Lucro cesante</strong> — ganancia que DEJA DE ENTRAR. <em>Mira al PASADO</em>.',
+          '<strong>Pérdida de chance</strong> — beneficio FUTURO que podrías haber tenido. <em>Mira al FUTURO</em>.'
+        ]},
+        {label: 'Extrapatrimoniales (no $)', items: [
+          '<strong>Daño moral</strong> — afecta la tranquilidad espiritual. Pericia psicológica. SE PUEDE pedir plata.'
+        ]}
+      ],
+      tip: 'Truco: <strong>Lucro cesante</strong> = PASADO (lo que dejaste de ganar). <strong>Pérdida de chance</strong> = FUTURO (lo que pudiste haber ganado).'
+    },
+    {
+      title: '3) Relación de causalidad',
+      tag: 'Elemento 3',
+      def: 'El <strong>nexo causal</strong> entre la conducta y el hecho dañoso.',
+      sections: [
+        {label: 'Ruptura del nexo', items: ['Hecho/culpa de la víctima.', 'Fuerza mayor/caso fortuito.', 'Hecho de tercero por quien no se responde.']}
+      ],
+      warn: 'Si se rompe el nexo, la responsabilidad puede excluirse o limitarse. Arts. 1729-1731.'
+    },
+    {
+      title: '4) Factor de atribución',
+      tag: 'Elemento 4',
+      def: 'Determina <strong>quién debe responder</strong>. Hay factores subjetivos y objetivos.',
+      sections: [
+        {label: 'Subjetivos (analizar conducta)', items: [
+          '<strong>Culpa</strong> — no actuar con el cuidado debido. Negligencia, imprudencia.',
+          '<strong>Dolo</strong> — causar daño a propósito o con indiferencia.'
+        ]},
+        {label: 'Objetivos (no importa intención)', items: [
+          'Nacen con la Revolución Industrial.',
+          'La ley asigna responsabilidad. Solo se libera probando <strong>causa ajena</strong>.',
+          'Actividades riesgosas, productos defectuosos, principal por dependiente.'
+        ]}
+      ],
+      warn: 'Subjetiva: la VÍCTIMA prueba culpa o dolo. Objetiva: la víctima solo prueba el daño — el demandado prueba causa ajena.'
+    },
+    {
+      title: 'Responsabilidad directa e indirecta',
+      tag: 'Quién responde',
+      def: 'Distinción según si responde el autor del daño o un tercero.',
+      sections: [
+        {label: 'Directa', items: ['Responde quien personalmente incumple o causa el daño.', 'Ej., el conductor que choca.']},
+        {label: 'Indirecta', items: ['Responde un tercero.', 'Ej., padres por hijo menor. Jefe por errores del empleado.']}
+      ]
+    },
+    {
+      title: 'Deberes del CCyCN',
+      tag: 'Arts. 1710, 1716, 1740',
+      def: 'Tres deberes centrales del sistema.',
+      sections: [
+        {label: 'Los tres', items: [
+          '<strong>Art. 1710 — Prevención</strong>: evitar el daño, reducirlo si no se puede evitar, no agravar el ya producido.',
+          '<strong>Art. 1716 — Reparar</strong>: si incumplís o dañás, reparás.',
+          '<strong>Art. 1740 — Reparación plena</strong>: por completo, volviendo al estado previo. En dinero o especie.'
+        ]}
+      ]
+    }
+  ],
+  flashcards: [
+    {q: 'Los 4 elementos de la responsabilidad civil', a: 'Antijuridicidad, Daño resarcible, Relación de causalidad, Factor de atribución (A-D-C-F).'},
+    {q: 'Diferencia culpa vs dolo', a: 'Culpa: no actuar con el cuidado debido. Dolo: causar daño a propósito o con indiferencia.'},
+    {q: '¿Qué es el daño emergente?', a: 'Todo lo que SALE del bolsillo para pagar el hecho dañoso. Gastos médicos, reparación del auto.'},
+    {q: '¿Qué es el lucro cesante?', a: 'Ganancia que DEJA DE ENTRAR al bolsillo. Plata que recibirías si no te hubieran dañado. Mira al PASADO.'},
+    {q: '¿Qué es la pérdida de chance?', a: 'Pérdida de un beneficio FUTURO que podrías haber tenido. Si no me accidentaba, ganaba la maratón.'},
+    {q: '¿Qué es el daño moral?', a: 'Daño extrapatrimonial que afecta la tranquilidad espiritual. Se prueba con pericia psicológica.'},
+    {q: 'Requisitos del daño (art. 1739)', a: 'Directo o indirecto, actual o futuro, cierto, subsistente.'},
+    {q: '¿Cuándo se rompe el nexo causal?', a: 'Hecho/culpa de la víctima, fuerza mayor/caso fortuito, hecho de tercero por quien no se responde.'},
+    {q: 'Subjetiva vs objetiva', a: 'Subjetiva: la víctima prueba culpa o dolo. Objetiva: la ley atribuye, solo se libera probando CAUSA AJENA.'},
+    {q: 'Directa vs indirecta', a: 'Directa: responde quien causó el daño. Indirecta: responde un tercero (padres por hijos, principal por dependiente).'}
+  ],
+  quiz: [
+    {q: 'Te chocan el auto. Gastás $500k en arreglos y dejaste de ganar $300k como Uber. ¿Cómo clasificás?', opts: ['Ambos daño emergente', '$500k lucro cesante, $300k daño emergente', '$500k daño emergente, $300k lucro cesante', 'Ambos pérdida de chance'], correct: 2, explain: 'Lo que SALE del bolsillo (arreglo) = daño emergente. Lo que DEJA DE ENTRAR (Uber) = lucro cesante.'},
+    {q: 'Por el choque no pudiste correr la maratón donde tenías chances de ganar $1M. Esto es:', opts: ['Daño emergente', 'Lucro cesante', 'Pérdida de chance', 'Daño moral'], correct: 2, explain: 'Beneficio FUTURO que podrías haber tenido = pérdida de chance.'},
+    {q: '¿Cuál NO es eximente de antijuridicidad?', opts: ['Legítima defensa', 'Estado de necesidad', 'Ejercicio de un derecho', 'Olvido del deudor'], correct: 3, explain: 'El olvido no exime. Sí: legítima defensa, estado de necesidad, ejercicio de un derecho.'},
+    {q: 'Un menor rompe una vitrina. Los padres pagan. Es:', opts: ['Directa subjetiva', 'Responsabilidad indirecta', 'Objetiva del menor', 'No hay responsabilidad'], correct: 1, explain: 'Los padres responden indirectamente por hechos del menor.'},
+    {q: 'En responsabilidad objetiva, ¿qué prueba el demandado para liberarse?', opts: ['Que no tuvo culpa', 'Que la víctima provocó', 'Causa ajena', 'Buena fe'], correct: 2, explain: 'En objetiva no importa la culpa: solo se libera probando CAUSA AJENA.'},
+    {q: '¿Cuál NO es requisito del daño (art. 1739)?', opts: ['Cierto', 'Subsistente', 'Irrecuperable', 'Directo o indirecto'], correct: 2, explain: 'Requisitos: directo o indirecto, actual o futuro, cierto y subsistente.'},
+    {q: 'El daño punitivo (art. 52 bis):', opts: ['Es lo mismo que daño emergente', 'Busca resarcir', 'Castiga al proveedor por conducta grave', 'Solo entre comerciantes'], correct: 2, explain: 'El daño punitivo es excepcional: CASTIGA al proveedor (no resarce).'},
+    {q: 'Pasás luz roja porque llevás a tu esposa con infarto al hospital. Eximente:', opts: ['Legítima defensa', 'Estado de necesidad', 'Caso fortuito', 'Ejercicio de derecho'], correct: 1, explain: 'Estado de necesidad: daño menor (pasar luz roja) para evitar uno mayor (muerte).'}
+  ]
+},
+{
+  id: 'titulos-credito',
+  title: 'Títulos',
+  titleItalic: 'de crédito',
+  subtitle: 'Letra de cambio, pagaré, cheque. Características, endoso, protesto y acciones cambiarias.',
+  concepts: [
+    {
+      title: '¿Qué es un título de crédito?',
+      tag: 'Definición',
+      def: '<strong>Documento necesario</strong> para exigir un derecho que está escrito en él. Sin el título, no podés cobrar.',
+      sections: [
+        {label: 'Dos funciones', items: [
+          '<strong>Económica</strong>: permite que el crédito CIRCULE. Ej., al endosar un cheque.',
+          '<strong>Jurídica</strong>: sirve para COBRAR el dinero o derecho escrito en él.'
+        ]}
+      ]
+    },
+    {
+      title: 'Las 9 características',
+      tag: 'Memorizá',
+      def: 'Características que distinguen a un título de crédito.',
+      sections: [
+        {label: 'Las 9', items: [
+          '<strong>Necesidad</strong> — sin el documento no podés ejercer el derecho.',
+          '<strong>Literalidad</strong> — lo que reclamás tiene que estar escrito. Nada más, nada menos.',
+          '<strong>Autonomía</strong> — cada nuevo dueño recibe el derecho como nuevo, independiente. (Excepción: mala fe.)',
+          '<strong>Formalidad</strong> — debe cumplir requisitos legales. Si falta algo, pierde valor de título.',
+          '<strong>Completitividad</strong> — toda la info dentro del título, sin complementos.',
+          '<strong>Legitimidad</strong> — quien tiene el título está autorizado para reclamar.',
+          '<strong>Abstracción</strong> — desconectado de su causa. No importa por qué se creó.',
+          '<strong>Incondicionalidad</strong> — el pago no puede estar sujeto a condiciones.',
+          '<strong>Solidaridad</strong> — todos los firmantes están obligados conjuntamente.'
+        ]}
+      ],
+      warn: 'Solo se LIBERAN las obligaciones cuando el deudor PRINCIPAL paga (el aceptante de la letra o el librador del pagaré).'
+    },
+    {
+      title: 'Letra de cambio',
+      tag: 'Dto. Ley 5.965',
+      def: 'Título abstracto donde el <strong>librador</strong> da la orden a otro (<strong>girado</strong>) de pagar incondicionalmente a un tercero (<strong>tomador</strong>) una suma de dinero.',
+      sections: [
+        {label: 'Sujetos', items: [
+          '<strong>Librador</strong> — da la orden.',
+          '<strong>Girado</strong> — recibe la orden. Debe ACEPTAR para quedar obligado.',
+          '<strong>Tomador/beneficiario</strong> — cobra.'
+        ]}
+      ],
+      warn: 'Si el girado NO acepta, no queda obligado. Ninguna norma lo obliga a aceptar.'
+    },
+    {
+      title: 'Pagaré',
+      tag: 'Dto. Ley 5.965',
+      def: 'Título valor formal y completo con <strong>promesa incondicionada</strong> de pagar dinero a su vencimiento. Vincula solidariamente a sus firmantes.',
+      sections: [
+        {label: 'Diferencia con la letra', items: [
+          'Solo DOS intervinientes: librador y tomador.',
+          'NO hay girado, NO hay aceptación.',
+          'El librador es el obligado principal y directo.',
+          'Es una <strong>promesa unilateral</strong>.'
+        ]}
+      ],
+      example: 'Me comprometo a pagar a Juan la suma de $500.000 el día 15/06/2026.'
+    },
+    {
+      title: 'Cheque común y diferido',
+      tag: 'Ley 24.452',
+      def: 'Orden de pago librada contra un banco. Requiere cuenta corriente + pacto de cheques.',
+      sections: [
+        {label: 'Diferencias', items: [
+          '<strong>Común</strong>: 30 días desde libramiento para cobrarlo. Solo 1 endoso.',
+          '<strong>Pago diferido</strong>: fecha posterior (máx 360 días). 30 días desde la fecha diferida para cobrar. Hasta 2 endosos.'
+        ]}
+      ]
+    },
+    {
+      title: 'Aceptación, endoso, protesto',
+      tag: 'Vocabulario',
+      def: 'Tres actos cambiarios fundamentales.',
+      sections: [
+        {label: 'Aceptación', items: [
+          'Acto del girado por el cual se incorpora como obligado directo principal.',
+          'Solo en LETRAS DE CAMBIO.',
+          'Ninguna norma obliga al girado a aceptar.'
+        ]},
+        {label: 'Endoso', items: [
+          'Transmite la propiedad del documento y el derecho.',
+          'Se materializa con firma en el reverso + entrega.',
+          'Clases: <strong>nominal</strong> (a persona determinada), <strong>en blanco</strong> (sin beneficiario), <strong>al portador</strong> (transmite por entrega).'
+        ]},
+        {label: 'Protesto', items: [
+          'Constata una situación cambiaria insatisfecha.',
+          '<strong>Por falta de pago</strong>: dentro de los 2 días hábiles posteriores al vencimiento. Impide la caducidad de acciones de regreso.',
+          '<strong>Por falta de aceptación</strong>: en plazos de presentación. Habilita acciones de regreso anticipadas.'
+        ]}
+      ]
+    },
+    {
+      title: 'Acciones cambiarias',
+      tag: 'Cómo reclamar',
+      def: 'Hay <strong>solidaridad</strong> entre los deudores. El portador elige a quién reclamar.',
+      sections: [
+        {label: 'Clases de obligados', items: [
+          '<strong>Directos</strong> — aceptante de la letra y librador del pagaré.',
+          '<strong>De regreso</strong> — endosantes y avalistas.'
+        ]},
+        {label: 'Las 3 acciones', items: [
+          '<strong>Directa</strong>: contra el deudor directo. NO requiere protesto.',
+          '<strong>De regreso</strong>: requiere protesto. <em>A término</em> (al vencimiento) o <em>anticipada</em> (rechazo de aceptación).',
+          '<strong>De reembolso</strong>: si alguien pagó, reclama a sus garantes.'
+        ]}
+      ],
+      tip: 'El portador puede ir contra UNO, ALGUNOS o TODOS a la vez. La solidaridad termina cuando paga el deudor principal.'
+    }
+  ],
+  flashcards: [
+    {q: '¿Qué es un título de crédito?', a: 'Documento necesario para exigir un derecho escrito en él. Sin el título, no podés cobrar.'},
+    {q: 'Las 9 características', a: 'Necesidad, Literalidad, Autonomía, Formalidad, Completitividad, Legitimidad, Abstracción, Incondicionalidad, Solidaridad.'},
+    {q: '¿Qué es la abstracción?', a: 'El documento está desconectado de su causa. No importa por qué se creó (venta, préstamo), solo lo que dice el título.'},
+    {q: '¿Qué es la literalidad?', a: 'Solo se puede reclamar lo que está escrito en el título. Nada más, nada menos.'},
+    {q: 'Sujetos de la letra de cambio', a: 'Librador (da la orden), Girado (debe ACEPTAR para obligarse), Tomador/Beneficiario (cobra).'},
+    {q: 'Letra vs pagaré', a: 'Letra: 3 sujetos, hay aceptación. Pagaré: 2 sujetos (librador y beneficiario), promesa unilateral, sin girado ni aceptación.'},
+    {q: 'Plazos del cheque común', a: '30 días desde el libramiento para presentarlo. Solo 1 endoso.'},
+    {q: 'Plazos del cheque diferido', a: 'La fecha de pago no puede exceder 360 días. 30 días desde la fecha diferida para cobrar. Hasta 2 endosos.'},
+    {q: 'Clases de endoso', a: 'Nominal (a persona determinada), en blanco (sin beneficiario), al portador (transmite por simple entrega).'},
+    {q: 'Protesto por falta de pago: plazo', a: 'Dentro de los 2 días hábiles posteriores al vencimiento. Impide caducidad de acciones de regreso (no obstaculiza la directa).'},
+    {q: 'Acción directa vs regreso', a: 'Directa: contra el deudor directo. NO requiere protesto. Regreso: contra endosantes y avalistas. SÍ requiere protesto.'}
+  ],
+  quiz: [
+    {q: 'En una letra de cambio, el obligado DIRECTO es:', opts: ['El librador', 'El girado solo si acepta', 'El tomador', 'El endosante'], correct: 1, explain: 'El girado queda obligado SOLO SI ACEPTA. Sin aceptación, no es obligado.'},
+    {q: 'En un pagaré, el obligado principal es:', opts: ['El girado', 'El tomador', 'El librador', 'El endosante'], correct: 2, explain: 'En el pagaré NO hay girado. El librador promete pagar y es el obligado principal.'},
+    {q: 'Recibís un cheque común el 01/06. ¿Hasta cuándo lo cobrás?', opts: ['01/07 (30 días)', '30/09 (90 días)', '01/12 (180 días)', 'Indefinido'], correct: 0, explain: 'Cheque común: 30 días desde el LIBRAMIENTO.'},
+    {q: '¿Qué característica permite que cada nuevo tenedor reciba el derecho como nuevo?', opts: ['Literalidad', 'Autonomía', 'Formalidad', 'Abstracción'], correct: 1, explain: 'AUTONOMÍA: cada nuevo dueño tiene un derecho independiente, sin las relaciones anteriores.'},
+    {q: 'Para iniciar acción de REGRESO contra endosantes necesitás:', opts: ['Solo la firma', 'Haber hecho el protesto a tiempo', 'Autorización judicial', 'Acta de escribano'], correct: 1, explain: 'La acción de regreso requiere PROTESTO (2 días hábiles tras vencimiento). Sin él, perdés la acción de regreso (pero no la directa).'},
+    {q: 'Un cheque dice "Te pago $100k si gana River el clásico". Es:', opts: ['Válido si lo firman', 'Inválido: viola INCONDICIONALIDAD', 'Válido si juega de local', 'Solo si lo aprueba el banco'], correct: 1, explain: 'Los títulos son INCONDICIONALES. No pueden sujetar el pago a condiciones.'},
+    {q: 'El portador de un pagaré con varios endosantes puede:', opts: ['Solo demandar al último endosante', 'Solo al librador', 'A uno, algunos o todos los obligados', 'Primero librador, luego endosantes'], correct: 2, explain: 'Por SOLIDARIDAD, el portador elige sin orden de prelación: uno, algunos o todos a la vez.'}
+  ]
+},
+{
+  id: 'obligaciones-dar',
+  title: 'Obligaciones',
+  titleItalic: 'de dar',
+  subtitle: 'Cosas ciertas, inciertas, dinero. Tradición, frutos, mejoras y riesgos.',
+  concepts: [
+    {
+      title: 'Obligaciones de dar cosas ciertas',
+      tag: 'Cosa determinada',
+      def: 'Obligación de entregar algo <strong>específico y determinado</strong> desde el principio (un auto particular, una casa concreta).',
+      sections: [
+        {label: 'Deber del deudor', items: ['Mantener la cosa en buen estado hasta la entrega.', 'Entregarla con sus accesorios.']}
+      ],
+      warn: 'No confundir con el derecho real, que solo existe cuando ya tenés la posesión.'
+    },
+    {
+      title: 'Para constituir derechos reales',
+      tag: 'Tradición e inscripción',
+      def: 'Para que el otro sea <strong>dueño legal</strong>, hace falta la <strong>tradición</strong> (entrega física). Antes, solo hay derecho personal.',
+      sections: [
+        {label: 'Dos elementos', items: [
+          '<strong>Tradición</strong>: entrega física al acreedor.',
+          '<strong>Inscripción registral</strong>: para bienes registrables. Normalmente es DECLARATIVA (publicidad y oponibilidad).'
+        ]}
+      ],
+      warn: '<strong>Excepción AUTOMOTORES</strong>: único caso donde la inscripción es CONSTITUTIVA del dominio, no declarativa. Sin inscripción, no sos dueño.'
+    },
+    {
+      title: 'Mejoras, frutos y riesgos',
+      tag: 'Antes de entregar',
+      def: 'Qué pasa con las mejoras, frutos y riesgos durante el período entre el compromiso y la entrega.',
+      sections: [
+        {label: 'Mejoras', items: [
+          '<strong>Naturales</strong>: por sí solas (terreno aumenta valor por vegetación).',
+          '<strong>Necesarias</strong>: obligatorias (arreglar el techo).',
+          '<strong>Útiles</strong>: no necesarias pero agregan valor (alarma).',
+          '<strong>Suntuarias</strong>: lujo, sin valor práctico.'
+        ]},
+        {label: 'Frutos', items: [
+          'Beneficios que genera la cosa sin alterar su sustancia (alquiler, cosecha).',
+          'Antes de entregar: del DEUDOR.',
+          'Después: del ACREEDOR.',
+          'Tipos: naturales, industriales o civiles.'
+        ]},
+        {label: 'Riesgos', items: [
+          'Hasta la entrega, los riesgos son del DEUDOR.',
+          'Si se daña antes, las reglas de incumplimiento determinan culpa.'
+        ]}
+      ],
+      tip: 'Distinción: cosas que producen <strong>frutos</strong> (inmueble renta) vs <strong>productos</strong> (minería, no se regenera).'
+    },
+    {
+      title: 'Obligaciones de dar cosas inciertas',
+      tag: 'De género',
+      def: 'Lo que se debe entregar no está determinado con exactitud, pero sí por <strong>tipo o cantidad</strong>. Ej., 100 litros de vino.',
+      sections: [
+        {label: 'Reglas', items: [
+          'El <strong>deudor elige</strong> qué cosa específica (salvo pacto).',
+          'Calidad <strong>media</strong> — ni la mejor ni la peor.',
+          'Elección expresa o tácita.',
+          'Antes de elegir: si pasa algo (caso fortuito), se reemplaza por otra del mismo género.',
+          'Después de elegir: reglas normales.'
+        ]}
+      ],
+      tip: 'Principio <em>genus nunquam perit</em> — el género nunca perece.'
+    },
+    {
+      title: 'Obligaciones de dar dinero',
+      tag: 'Nominalismo vs Valorismo',
+      def: 'Régimen especial para deudas dinerarias.',
+      sections: [
+        {label: 'Dos principios', items: [
+          '<strong>Nominalismo</strong> (rige en Argentina): el deudor paga exactamente la cantidad indicada, sin importar si el valor del dinero cambió.',
+          '<strong>Valorismo</strong>: el deudor se libera pagando en relación al poder adquisitivo del momento original.'
+        ]}
+      ]
+    }
+  ],
+  flashcards: [
+    {q: '¿Qué es la tradición?', a: 'Entrega física del objeto al acreedor. Constituye el derecho real (junto con inscripción registral en bienes registrables).'},
+    {q: 'Único caso donde la inscripción es constitutiva', a: 'AUTOMOTORES. En todos los demás casos, la inscripción es declarativa.'},
+    {q: 'Tipos de mejoras', a: 'Naturales (por sí solas), necesarias (obligatorias), útiles (agregan valor), suntuarias (lujo).'},
+    {q: '¿De quién son los frutos antes de la entrega?', a: 'Del DEUDOR. Después de la tradición, pasan al acreedor.'},
+    {q: 'Frutos vs productos', a: 'Frutos: sin alterar la sustancia (alquiler, cosecha). Productos: alteran/agotan (minería).'},
+    {q: 'En obligaciones de género, ¿quién elige?', a: 'El deudor (salvo pacto). Calidad MEDIA, ni la mejor ni la peor.'},
+    {q: 'Nominalismo vs valorismo', a: 'Nominalismo (Argentina): suma nominal exacta. Valorismo: ajusta por poder adquisitivo original.'}
+  ],
+  quiz: [
+    {q: 'Comprás un auto usado. ¿Cuándo sos dueño legal?', opts: ['Al firmar el boleto', 'Con la tradición', 'Al inscribirlo en el Registro del Automotor', 'Al pagar el último peso'], correct: 2, explain: 'En automotores la inscripción es CONSTITUTIVA del dominio. Único caso.'},
+    {q: 'Te comprometés a entregar 100 litros de vino. ¿De qué calidad?', opts: ['La mejor', 'Media — ni la mejor ni la peor', 'La más económica', 'La que elija el acreedor'], correct: 1, explain: 'En obligaciones de género: calidad MEDIA salvo pacto.'},
+    {q: 'Antes de entregar la casa, generó $50k de alquileres. ¿De quién son?', opts: ['Del comprador', 'Del vendedor (deudor)', '50/50', 'Del escribano'], correct: 1, explain: 'Los frutos antes de la entrega son del DEUDOR.'},
+    {q: 'Pintaste las paredes del local que ibas a vender. Esa mejora es:', opts: ['Necesaria', 'Útil', 'Suntuaria', 'Natural'], correct: 1, explain: 'No obligatoria pero agrega valor: mejora ÚTIL.'},
+    {q: 'En NOMINALISMO, una deuda de $100k de hace 5 años:', opts: ['Se ajusta por inflación', 'Se paga $100k nominales sin ajuste', 'Se paga el doble', 'Depende del juez'], correct: 1, explain: 'Nominalismo: suma exacta indicada, sin ajuste por inflación.'}
+  ]
+},
+{
+  id: 'contratos-general',
+  title: 'Contratos:',
+  titleItalic: 'teoría general',
+  subtitle: 'Definición, principios, elementos esenciales-naturales-accidentales, clasificación.',
+  concepts: [
+    {
+      title: 'Definición de contrato',
+      tag: 'Concepto',
+      def: 'El contrato es el <strong>acto jurídico</strong> mediante el cual dos o más partes manifiestan su <strong>consentimiento</strong> para crear, regular, modificar, transferir o extinguir <strong>relaciones jurídicas patrimoniales</strong>.',
+      sections: [
+        {label: 'Tres cosas clave', items: [
+          'Nunca hay un contrato de UNA sola parte.',
+          'Debe ser consentido, y el consentimiento manifestado.',
+          'Regula únicamente relaciones jurídicas PATRIMONIALES.'
+        ]}
+      ],
+      warn: 'No confundir CONTRATO UNILATERAL (donación) con ACTO JURÍDICO UNILATERAL (testamento). En la donación necesitás 2 voluntades: donante + aceptación.'
+    },
+    {
+      title: 'Tres pilares fundamentales',
+      tag: 'Principios',
+      def: 'Los tres principios estructurales de todo contrato.',
+      sections: [
+        {label: 'Los tres', items: [
+          '<strong>1) Autonomía de la voluntad</strong>: libres de contratar, con quién y cómo. Límites: ley, orden público, moral.',
+          '<strong>2) Fuerza obligatoria (PACTA SUNT SERVANDA)</strong>: el contrato válido obliga. Si no cumplís, indemnizás.',
+          '<strong>3) Buena fe</strong>: celebrar, interpretar y cumplir de buena fe.'
+        ]},
+        {label: 'Excepciones a la autonomía', items: ['Contratos forzosos (AYSA).', 'Monopolios.', 'Leyes con plazos mínimos.']}
+      ]
+    },
+    {
+      title: 'Excepciones a la fuerza obligatoria',
+      tag: 'Cuándo no cumplir',
+      def: 'Tres situaciones donde el deber de cumplir se limita.',
+      sections: [
+        {label: 'Las tres', items: [
+          '<strong>Abuso del derecho</strong>: una parte se aprovecha. Se pide cese e indemnización.',
+          '<strong>Lesión subjetiva</strong>: aprovechamiento de necesidad, debilidad psíquica (vejez) o inexperiencia (juventud). Reajuste o nulidad.',
+          '<strong>Teoría de la imprevisión / Excesiva onerosidad sobreviniente</strong>: algo imprevisto hace el cumplimiento desproporcionado. Modificar o resolver.'
+        ]}
+      ],
+      tip: 'Frase clave: <strong>"reajuste mata nulidad"</strong>. En lesión, si se puede reajustar, no se anula.',
+      warn: 'En la imprevisión se RESUELVE (no se anula): la nulidad es por vicio de origen; acá el desequilibrio es SOBREVINIENTE.'
+    },
+    {
+      title: 'Elementos del contrato',
+      tag: 'Estructura',
+      def: 'Tres tipos: esenciales, naturales y accidentales.',
+      sections: [
+        {label: 'Esenciales (sin ellos no hay contrato)', items: [
+          '<strong>Sujeto</strong> — 2 o más partes capaces.',
+          '<strong>Consentimiento</strong> — oferta + aceptación.',
+          '<strong>Objeto</strong> — lícito, posible, determinado o determinable.',
+          '<strong>Causa-fin</strong> — el "para qué". Lícita, existente, posible.',
+          '<strong>Forma</strong> — regla: libertad de formas.'
+        ]},
+        {label: 'Naturales', items: ['Incorporados por ley aunque las partes no los mencionen. Ej., cláusula de garantía.']},
+        {label: 'Accidentales', items: ['Solo si las partes los pactan expresamente. Ej., seña.']},
+        {label: 'Esenciales particulares', items: ['Propios de cada tipo de contrato (precio en compraventa).']}
+      ]
+    },
+    {
+      title: 'Clasificación de contratos',
+      tag: '9 criterios',
+      def: 'Cómo se clasifican los contratos.',
+      sections: [
+        {label: 'Las 9 clasificaciones', items: [
+          '<strong>1) Unilateral vs bilateral</strong>: si una parte (donación) o ambas (compraventa) tienen obligaciones.',
+          '<strong>2) Oneroso vs gratuito</strong>: ambas reciben algo o solo una.',
+          '<strong>3) Conmutativo vs aleatorio</strong>: ciertas las prestaciones o dependen de azar (seguro, apuesta).',
+          '<strong>4) Formal vs no formal</strong>: si la ley exige forma específica. Regla: INFORMALIDAD.',
+          '<strong>5) Nominados vs innominados</strong>: regulados con nombre por la ley o no.',
+          '<strong>6) Nacional vs internacional</strong>.',
+          '<strong>7) Instantáneo vs ejecución continuada</strong>.',
+          '<strong>8) Paritarios vs adhesión</strong>: se negocia o una parte impone (telefónica).',
+          '<strong>9) De consumo o no</strong>.'
+        ]}
+      ],
+      warn: 'La compraventa PUEDE SER aleatoria o conmutativa según cómo se estructure.'
+    },
+    {
+      title: 'Ejecución continuada: subtipos',
+      tag: 'Detalle',
+      def: 'Los contratos de ejecución continuada se subdividen.',
+      sections: [
+        {label: 'Subtipos', items: [
+          '<strong>Ejecución permanente</strong>: cumplimiento constante (seguridad, seguro).',
+          '<strong>Tracto sucesivo</strong>: cumplimiento en momentos específicos (cuotas, alquiler mensual).'
+        ]}
+      ]
+    },
+    {
+      title: 'Efectos: principio relativo',
+      tag: 'Sólo las partes',
+      def: 'Los efectos solo entre las partes. No perjudican ni benefician a terceros, salvo excepciones.',
+      sections: [
+        {label: '¿Quién es PARTE?', items: [
+          'Quien celebra a nombre propio.',
+          'Quien es representado.',
+          'Quien manifiesta su voluntad.',
+          'Los SUCESORES (cesión o mortis causa).'
+        ]},
+        {label: 'Excepciones (terceros)', items: [
+          '<strong>Sobre patrimonio de tercero</strong>: contratación sobre cosa ajena.',
+          '<strong>A nombre de tercero</strong>: representación. El obligado es el REPRESENTADO.',
+          '<strong>Estipulación a favor de tercero</strong>: ej., prepaga. Beneficiario puede reclamar prestaciones pendientes.',
+          '<strong>Para persona a designar</strong>: 15 días por defecto para designar.'
+        ]}
+      ]
+    }
+  ],
+  flashcards: [
+    {q: 'Definición de contrato', a: 'Acto jurídico donde 2 o más partes manifiestan su consentimiento para crear, regular, modificar, transferir o extinguir relaciones jurídicas patrimoniales.'},
+    {q: 'Los 3 pilares del contrato', a: 'Autonomía de la voluntad, Fuerza obligatoria (pacta sunt servanda), Buena fe.'},
+    {q: '¿Qué significa reajuste mata nulidad?', a: 'En lesión subjetiva, si se puede reajustar el contrato para reequilibrarlo, eso prevalece sobre anularlo.'},
+    {q: '¿Por qué la imprevisión se RESUELVE en vez de anularse?', a: 'La nulidad es por vicio de ORIGEN. En la imprevisión el desequilibrio es SOBREVINIENTE, por eso es resolución.'},
+    {q: 'Elementos esenciales del contrato', a: 'Sujeto, consentimiento, objeto, causa-fin, forma. Si falta uno, no hay contrato.'},
+    {q: 'Elementos naturales vs accidentales', a: 'Naturales: incorporados por ley sin mencionar (garantía). Accidentales: solo si se pactan (seña).'},
+    {q: 'Contrato unilateral vs acto jurídico unilateral', a: 'Contrato unilateral: solo UNA parte se obliga (donación) pero igual hacen falta 2 voluntades. Acto jurídico unilateral: una sola voluntad lo perfecciona (testamento).'},
+    {q: 'Conmutativo vs aleatorio', a: 'Conmutativo: saben qué reciben desde el inicio. Aleatorio: depende de algo incierto (seguro, apuesta).'},
+    {q: 'Paritario vs adhesión', a: 'Paritario: negocian (pares jurídicos). Adhesión: una parte impone, otra acepta o rechaza (telefónica).'},
+    {q: 'Ejecución permanente vs tracto sucesivo', a: 'Permanente: cumplimiento constante sin pausas (seguro). Tracto sucesivo: momentos específicos (cuotas).'}
+  ],
+  quiz: [
+    {q: 'Pacta sunt servanda significa:', opts: ['La ley protege al débil', 'El contrato válido obliga', 'Los contratos pueden anularse', 'La forma debe ser escrita'], correct: 1, explain: 'Pacta sunt servanda: los pactos deben cumplirse. Es la fuerza obligatoria.'},
+    {q: 'La donación es un contrato:', opts: ['Unilateral, oneroso', 'Bilateral, gratuito', 'Unilateral, gratuito', 'Bilateral, oneroso'], correct: 2, explain: 'Unilateral (solo el donante se obliga) y gratuito (solo una parte recibe).'},
+    {q: 'Un anciano vende su casa muy barato a un experto que se aprovecha. Es:', opts: ['Caso fortuito', 'Lesión subjetiva', 'Imprevisión', 'Abuso de posición dominante'], correct: 1, explain: 'Lesión subjetiva: aprovechamiento de debilidad psíquica (vejez). Reajuste o nulidad.'},
+    {q: 'La seña pactada es un elemento:', opts: ['Esencial', 'Natural', 'Accidental', 'De orden público'], correct: 2, explain: 'La seña es ACCIDENTAL: solo aplica si se pacta.'},
+    {q: 'La cláusula de garantía es:', opts: ['Esencial particular', 'Natural (incorporada por ley)', 'Accidental', 'Optativa del comprador'], correct: 1, explain: 'La garantía es NATURAL: la ley la incorpora a los contratos onerosos automáticamente.'},
+    {q: 'Un alquiler con pago mensual es:', opts: ['Instantáneo', 'Continuada permanente', 'Continuada de tracto sucesivo', 'Aleatorio'], correct: 2, explain: 'Tracto sucesivo: cumplimiento en momentos específicos (cada mes).'},
+    {q: 'Un seguro es:', opts: ['Conmutativo', 'Aleatorio', 'Gratuito', 'Innominado'], correct: 1, explain: 'Aleatorio: depende de un hecho incierto y futuro (siniestro).'},
+    {q: 'Firmás un contrato preimpreso sin poder negociar nada. Es:', opts: ['Paritario', 'Por adhesión', 'Innominado', 'Aleatorio'], correct: 1, explain: 'Por adhesión: una parte impone condiciones, la otra solo acepta o rechaza.'}
+  ]
+},
+{
+  id: 'efectos-garantias',
+  title: 'Efectos',
+  titleItalic: 'y garantías',
+  subtitle: 'Excepción de incumplimiento, tutela preventiva, seña, evicción, vicios redhibitorios.',
+  concepts: [
+    {
+      title: 'Excepción de contrato no cumplido',
+      tag: 'Elemento natural',
+      def: 'En contratos <strong>bilaterales</strong>, si las partes deben cumplir simultáneamente, una puede <strong>suspender</strong> su cumplimiento hasta que la otra cumpla u ofrezca cumplir.',
+      sections: [
+        {label: 'Requisitos', items: [
+          'Incumplimiento RELEVANTE (prestación principal).',
+          'Contrato bilateral.',
+          'Sin plazos pendientes.'
+        ]}
+      ],
+      warn: 'Se pierde el derecho cuando la otra parte cumple, ofrece cumplir o da garantías.'
+    },
+    {
+      title: 'Tutela preventiva',
+      tag: 'Sospecha de incumplimiento',
+      def: '<strong>Todavía no hay incumplimiento</strong>, pero hay sospecha. Una parte puede suspender si sus derechos sufren grave amenaza por menoscabo significativo del otro.',
+      sections: [
+        {label: 'Diferencia', items: [
+          'No importa la simultaneidad.',
+          'Permite frenar antes de seguir cumpliendo.',
+          'Se manda carta documento o se inicia demanda.'
+        ]}
+      ],
+      tip: 'Resumen: (1) ya hay incumplimiento → excepción de contrato no cumplido. (2) sospecha → tutela preventiva.'
+    },
+    {
+      title: 'Seña',
+      tag: 'Elemento accidental',
+      def: 'Dinero o cosa que una parte da al celebrar el contrato. <strong>Asegura el cumplimiento</strong> o <strong>indemniza el arrepentimiento</strong>.',
+      sections: [
+        {label: 'Tipos', items: [
+          '<strong>Confirmatoria</strong> (por defecto): asegura cumplimiento. NO permite arrepentirse.',
+          '<strong>Penitencial</strong>: permite arrepentimiento. Si se arrepiente quien la dio, la pierde. Si se arrepiente quien la recibió, la devuelve DUPLICADA.'
+        ]},
+        {label: 'Reglas prácticas', items: [
+          'Es CONFIRMATORIA salvo pacto en contrario.',
+          'Se da al momento de contratar.',
+          'No más del 100%.',
+          'NO se pueden dar inmuebles como seña.',
+          'Si cumple, se devuelve o queda a cuenta del precio.'
+        ]}
+      ],
+      warn: '<strong>Reserva ≠ Seña</strong>. La reserva no está regulada. Se le dan los efectos que las partes acuerden.'
+    },
+    {
+      title: 'Garantías en contratos onerosos',
+      tag: 'Aplicación',
+      def: 'Aplican <strong>automáticamente</strong> a contratos ONEROSOS. Se pueden ampliar, pero <strong>no reducir</strong>.',
+      sections: [
+        {label: 'Quién reclama', items: [
+          'A quien te vendió o anteriores dueños.',
+          'Solo quien recibió onerosamente puede reclamar.'
+        ]}
+      ],
+      warn: 'En consumo o adhesión, reducir la garantía es ABUSIVO.'
+    },
+    {
+      title: 'Evicción',
+      tag: 'Garantía del derecho',
+      def: 'Garantía contra la <strong>turbación del derecho</strong>: compraste algo y después no podés ejercerlo porque alguien tiene un derecho superior.',
+      sections: [
+        {label: 'CORRESPONDE cuando', items: [
+          'Turbación sobre el bien (alguien dice ser dueño).',
+          'Reclamos por propiedad intelectual/industrial.',
+          'Turbación de hecho del enajenante.'
+        ]},
+        {label: 'NO corresponde', items: [
+          'Turbaciones de terceros ajenos al transmitente (vecino molesto).',
+          'Turbaciones por disposición legal (nueva ley municipal).'
+        ]}
+      ]
+    },
+    {
+      title: 'Vicios redhibitorios',
+      tag: 'Garantía de la cosa',
+      def: 'Garantía contra <strong>defectos ocultos</strong> del bien que lo hacen inservible.',
+      sections: [
+        {label: '4 requisitos (todos)', items: [
+          '<strong>Material</strong> — problema en la cosa material (no en el derecho).',
+          '<strong>Oculto</strong> — no visible a simple vista.',
+          '<strong>Grave</strong> — la cosa no sirve para su destino.',
+          '<strong>Congénito</strong> — anterior al contrato (aparece después).'
+        ]},
+        {label: 'No comprende', items: [
+          'Defectos conocidos o que debieron conocerse.',
+          'Defectos inexistentes al momento de adquirir.'
+        ]}
+      ],
+      tip: 'Regla nemónica: <strong>M-O-G-C</strong>.'
+    },
+    {
+      title: 'Reclamos y plazos por vicios',
+      tag: 'Caducidad',
+      def: 'Pasos y tiempos para reclamar.',
+      sections: [
+        {label: 'Denuncia', items: [
+          '<strong>60 días</strong> desde descubrir el defecto.',
+          'Si se manifiesta gradualmente, desde que pudiste advertirlo.',
+          'Sin denuncia → se extingue la responsabilidad.'
+        ]},
+        {label: 'Plazos de CADUCIDAD', items: [
+          '<strong>Inmuebles: 3 años</strong>.',
+          '<strong>Muebles: 6 meses</strong>.',
+          'Extendibles por acuerdo.'
+        ]},
+        {label: 'Efectos (qué pedís)', items: [
+          '<strong>Resolución</strong> — devolver el bien y recuperar la plata.',
+          '<strong>Bien equivalente</strong> — si es fungible.',
+          '<strong>Acción quanti minoris</strong> — rebaja del precio.',
+          'Si se puede arreglar y queda funcional, no pedís resolución.'
+        ]}
+      ]
+    },
+    {
+      title: 'Garantía en contratos de consumo',
+      tag: 'Régimen especial',
+      def: 'Más amplia que el régimen general.',
+      sections: [
+        {label: 'Diferencias clave', items: [
+          'Bienes muebles NO CONSUMIBLES.',
+          'Cubre vicios <strong>ocultos Y aparentes</strong>.',
+          'Defecto <strong>grave o leve</strong>.',
+          'Defecto <strong>congénito o sobreviniente</strong>.',
+          'Plazos: muebles usados 3 meses, nuevos 6 meses.',
+          'Aplica a algunos contratos GRATUITOS (donaciones promocionales).',
+          'Cadena SOLIDARIA: productores, vendedores, distribuidores.',
+          'Certificado escrito y claro.',
+          'Reembolso en compras por internet.',
+          'OBLIGATORIAS, no renunciables.'
+        ]}
+      ]
+    }
+  ],
+  flashcards: [
+    {q: 'Excepción de contrato no cumplido vs tutela preventiva', a: 'Excepción: YA HAY incumplimiento del otro. Tutela preventiva: NO hay incumplimiento todavía, pero hay sospecha grave (amenaza o insolvencia).'},
+    {q: 'Seña confirmatoria vs penitencial', a: 'Confirmatoria (defecto): asegura cumplimiento, no permite arrepentirse. Penitencial: permite arrepentirse. Si la diste, la perdés; si la recibiste, la devolvés duplicada.'},
+    {q: '¿Se puede dar un inmueble como seña?', a: 'NO. Se puede dar dinero o cualquier cosa, EXCEPTO inmuebles.'},
+    {q: '4 requisitos de los vicios redhibitorios', a: 'Material, Oculto, Grave, Congénito (M-O-G-C). Si falta uno, no aplica.'},
+    {q: 'Plazos de caducidad para vicios', a: 'Inmuebles: 3 años. Muebles: 6 meses. Denuncia: 60 días desde el descubrimiento.'},
+    {q: '¿Qué podés pedir por vicios redhibitorios?', a: 'Resolución (devolver y recuperar plata), bien equivalente (fungibles), o acción quanti minoris (rebaja). Si se puede arreglar, no resolución.'},
+    {q: '¿Cuándo NO corresponde evicción?', a: 'Turbación de tercero ajeno al transmitente (vecino molesto) o disposición legal (nueva normativa).'},
+    {q: '¿Se puede reducir la garantía?', a: 'No. Se puede AMPLIAR pero no reducir. En consumo y adhesión, la reducción es ABUSIVA.'}
+  ],
+  quiz: [
+    {q: 'Vendés un auto. Aparece alguien con título mejor y se lo lleva al comprador. Le debés:', opts: ['Vicios redhibitorios', 'Evicción', 'Daño moral', 'Nada'], correct: 1, explain: 'Evicción: turbación del DERECHO.'},
+    {q: 'Comprás un dpto. Al año descubrís cañerías podridas de antes (no se veían). ¿Garantía?', opts: ['Evicción', 'Vicios redhibitorios', 'Lesión', 'Ninguna'], correct: 1, explain: 'Vicios redhibitorios: material, oculto, grave, congénito. 3 años para reclamar en inmuebles.'},
+    {q: 'Pagás seña CONFIRMATORIA por una casa. El vendedor se arrepiente. Podés:', opts: ['Solo recibir seña duplicada', 'Ejecutar el contrato (confirmatoria no permite arrepentirse)', 'Solo recibir seña simple', 'Nada'], correct: 1, explain: 'La confirmatoria NO permite arrepentimiento. Podés ejecutar.'},
+    {q: 'Pagás seña PENITENCIAL y el vendedor se arrepiente. Tenés derecho a:', opts: ['Recuperar la seña', 'Recuperar el doble', 'Ejecutar el contrato', 'Ejecutar y duplicada'], correct: 1, explain: 'Penitencial: si se arrepiente quien la recibió, la devuelve DUPLICADA.'},
+    {q: 'Descubrís un vicio oculto el 1/3. ¿Hasta cuándo lo denunciás?', opts: ['7 días', '30 días', '60 días', '90 días'], correct: 2, explain: '60 DÍAS desde el descubrimiento. Sin denuncia: se extingue la responsabilidad.'},
+    {q: 'Comprás zapatillas nuevas y un mes después se despega la suela. En consumo:', opts: ['Fuera de plazo', '6 meses por mueble nuevo', '3 años', 'Solo con ticket'], correct: 1, explain: 'Consumo: nuevos 6 meses, usados 3 meses. Cubre incluso vicios aparentes y sobrevinientes.'},
+    {q: 'Tu vecino hace ruidos. ¿Podés reclamar evicción al vendedor?', opts: ['Sí', 'No: turbación de tercero ajeno NO cubre', 'Solo si era amigo del vendedor', 'Solo si afecta el valor'], correct: 1, explain: 'La evicción NO cubre turbaciones de terceros ajenos al transmitente.'}
+  ]
+},
+{
+  id: 'consumo',
+  title: 'Contratos',
+  titleItalic: 'de consumo',
+  subtitle: 'Ley 24.240, art. 1092 CCyCN, rango constitucional, prácticas y cláusulas abusivas.',
+  concepts: [
+    {
+      title: '¿Qué es un contrato de consumo?',
+      tag: 'Definición',
+      def: 'Contrato entre un <strong>consumidor</strong> (usuario final) y un <strong>proveedor</strong>. La clave es el <strong>destino final</strong> de los bienes.',
+      sections: [
+        {label: '¿Cómo distinguir?', items: [
+          'Comprás agua para tomarla → relación de consumo.',
+          'Comprás agua para revender → NO consumo (proceso productivo).'
+        ]}
+      ],
+      warn: 'Marco: Ley 24.240 + art. 1092 CCyCN + arts. 42 y 43 Constitución Nacional.'
+    },
+    {
+      title: 'Tipos de consumidor',
+      tag: 'Definiciones',
+      def: 'Categorías de consumidor protegidas por la ley.',
+      sections: [
+        {label: 'Categorías', items: [
+          '<strong>Directo</strong>: compra para sí o su familia.',
+          '<strong>Equiparado</strong>: usa sin haber comprado. Ej., niño que usa el WiFi de los padres.',
+          '<strong>Expuesto</strong>: sufre daño por algo que consumió sin haberlo comprado.',
+          '<strong>Hipervulnerable</strong>: niños, ancianos, personas con discapacidad. Especial fragilidad.'
+        ]}
+      ]
+    },
+    {
+      title: 'Deberes del proveedor',
+      tag: '4 deberes',
+      def: 'Obligaciones específicas hacia el consumidor.',
+      sections: [
+        {label: 'Los 4 deberes', items: [
+          '<strong>Información</strong>: clara, gratuita, comprensible.',
+          '<strong>Seguridad</strong>: productos sin riesgos.',
+          '<strong>Advertencia</strong>: peligros e instrucciones (prospectos de medicamentos).',
+          '<strong>Trato digno</strong>: respeto, sin avergonzar.'
+        ]},
+        {label: 'Principios generales', items: [
+          'Protección de salud y seguridad.',
+          'Educación sobre consumo.',
+          'Información clara.',
+          'Prevención y reparación de daños.',
+          'Acceso a la justicia.',
+          'Protección contra publicidad engañosa.'
+        ]}
+      ]
+    },
+    {
+      title: 'Daño punitivo (art. 52 bis)',
+      tag: 'Castigo',
+      def: '<strong>Multa civil</strong> que el juez impone al proveedor como CASTIGO por conducta negligente o desconsiderada.',
+      sections: [
+        {label: 'Características', items: [
+          'NO busca resarcir — busca castigar.',
+          'Excepción al principio resarcitorio.',
+          'Se suma a la indemnización.',
+          'Múltiples proveedores responsables → SOLIDARIDAD.'
+        ]}
+      ],
+      example: 'Un banco no devuelve dinero que debe. Además de devolverlo, puede ser multado con daño punitivo.'
+    },
+    {
+      title: 'Cláusulas abusivas',
+      tag: 'No escritas',
+      def: 'Cláusulas <strong>nulas</strong>. El juez puede integrarlas para que el contrato subsista.',
+      sections: [
+        {label: 'Tipos', items: [
+          '<strong>Desnaturalizan</strong> obligaciones o limitan responsabilidad por daños.',
+          '<strong>Imponen renuncia</strong> de derechos del consumidor.',
+          '<strong>Invierten la carga de la prueba</strong> (la responsabilidad del proveedor es OBJETIVA).'
+        ]},
+        {label: 'Consecuencia', items: [
+          'Se tienen por NO ESCRITAS.',
+          'El juez puede INTEGRAR el contrato.',
+          'Interpretación siempre a favor del consumidor (PRINCIPIO PROTECTORIO).'
+        ]}
+      ]
+    },
+    {
+      title: 'Publicidad regulada',
+      tag: 'Tipos',
+      def: 'Tipos de publicidad prohibidos o regulados.',
+      sections: [
+        {label: 'Las 3', items: [
+          '<strong>Engañosa</strong>: indicaciones falsas sobre elementos esenciales.',
+          '<strong>Discriminatoria/abusiva</strong>: induce comportamientos perjudiciales.',
+          '<strong>Comparativa</strong>: permitida, debe ser clara y no engañosa.'
+        ]}
+      ],
+      warn: 'La publicidad SE CONSIDERA PARTE DEL CONTRATO. Si no se cumple, indemnización.'
+    },
+    {
+      title: 'Cómo iniciar un reclamo',
+      tag: 'Pasos',
+      def: 'Procedimiento escalonado.',
+      sections: [
+        {label: 'Los 4 pasos', items: [
+          '<strong>1) Reclamo directo</strong> a la empresa. Debe darte número de reclamo.',
+          '<strong>2) Carta documento</strong>: intimación fehaciente con plazo.',
+          '<strong>3) Denuncia administrativa</strong>: ventanilla única federal. Puede derivar al sistema nacional de arbitraje (voluntario).',
+          '<strong>4) Acciones judiciales</strong>: agotada la vía administrativa. Acción de amparo para urgencias.'
+        ]}
+      ]
+    }
+  ],
+  flashcards: [
+    {q: '¿Cómo se distingue una relación de consumo?', a: 'Por el destino FINAL. Consumo personal/familiar → consumo. Para proceso productivo → NO consumo.'},
+    {q: 'Las 4 categorías de consumidor', a: 'Directo (compra para sí), equiparado (usa sin comprar), expuesto (sufre daño sin comprar), hipervulnerable (especial fragilidad).'},
+    {q: 'Los 4 deberes del proveedor', a: 'Información, seguridad, advertencia y trato digno.'},
+    {q: '¿Qué es el daño punitivo?', a: 'Multa civil que CASTIGA al proveedor (no resarce). Art. 52 bis. Se suma a la indemnización.'},
+    {q: 'Consecuencia de las cláusulas abusivas', a: 'Se tienen por NO ESCRITAS. El juez integra el contrato. Interpretación siempre a favor del consumidor.'},
+    {q: '¿Qué rango tiene el derecho del consumidor?', a: 'RANGO CONSTITUCIONAL. Arts. 42 y 43 CN. Acción de amparo disponible.'},
+    {q: '¿La publicidad es parte del contrato?', a: 'SÍ. Lo prometido en publicidad se considera incorporado. Si no se cumple, indemnización.'}
+  ],
+  quiz: [
+    {q: 'Comprás una computadora para tu casa. ¿Es consumo?', opts: ['No, es compraventa', 'Sí, sos consumidor final', 'Solo si es regalo', 'Depende del precio'], correct: 1, explain: 'Uso personal/familiar = relación de consumo.'},
+    {q: 'Un banco te cobra comisión no pactada y no devuelve. Te puede corresponder:', opts: ['Solo reembolso', 'Reembolso + daño punitivo', 'Solo daño moral', 'Nada hasta agotar vía judicial'], correct: 1, explain: 'Art. 52 bis permite daño punitivo además del reembolso.'},
+    {q: 'Un contrato bancario dice "el banco no responde por errores en transferencias". Es:', opts: ['Válida', 'Cláusula abusiva — se tiene por no escrita', 'Válida si firmaste', 'Solo si lo aprueba el BCRA'], correct: 1, explain: 'ABUSIVA: desnaturaliza obligaciones. Se tiene por no escrita.'},
+    {q: 'Tenés un problema con una compra. ¿PRIMER paso?', opts: ['Demanda judicial', 'Carta documento', 'Reclamo directo a la empresa', 'Denuncia penal'], correct: 2, explain: 'Primero: reclamo DIRECTO. Si fracasa, carta documento, luego administrativa, luego judicial.'},
+    {q: 'Una zapatilla se promociona como "te ayuda a correr más rápido" pero es falso. Es:', opts: ['Publicidad permitida', 'Publicidad engañosa', 'Publicidad comparativa', 'Publicidad institucional'], correct: 1, explain: 'Publicidad ENGAÑOSA: indicación falsa sobre elementos esenciales.'},
+    {q: 'En consumo, la carga de la prueba del daño:', opts: ['Recae sobre el consumidor', 'Recae sobre el proveedor (responsabilidad objetiva)', 'Es compartida', 'La fija el juez'], correct: 1, explain: 'Responsabilidad OBJETIVA: el proveedor debe probar CAUSA AJENA para liberarse.'}
+  ]
+},
+{
+  id: 'interpretacion',
+  title: 'Consentimiento',
+  titleItalic: 'e interpretación',
+  subtitle: 'Oferta, aceptación, tratativas. Reglas de interpretación. Modos de extinción.',
+  concepts: [
+    {
+      title: 'Consentimiento y asentimiento',
+      tag: 'Distinción',
+      def: 'Dos modos de manifestar acuerdo.',
+      sections: [
+        {label: 'Diferencia', items: [
+          '<strong>Consentimiento</strong>: ambas partes negocian (OFERTA + ACEPTACIÓN).',
+          '<strong>Asentimiento</strong>: aceptás lo predispuesto sin negociar (contratos por adhesión).'
+        ]}
+      ]
+    },
+    {
+      title: 'Oferta y aceptación',
+      tag: 'Formación',
+      def: 'El consentimiento se forma con <strong>oferta + aceptación</strong>.',
+      sections: [
+        {label: 'La oferta', items: [
+          'Propuesta dirigida a otro.',
+          'Debe BASTARSE A SÍ MISMA: completa, con todos los detalles.'
+        ]},
+        {label: 'La aceptación', items: [
+          'Debe aceptar TAL COMO ESTÁ. Si cambia algo, es contraoferta.',
+          'Quien retira debe hacerlo antes de que el otro reciba la comunicación.'
+        ]},
+        {label: 'Silencio', items: [
+          'En general NO es aceptación.',
+          'Excepciones: deber de responder, práctica previa, o lo dice el contrato.'
+        ]}
+      ]
+    },
+    {
+      title: 'Tratativas contractuales',
+      tag: 'Antes del contrato',
+      def: 'Las negociaciones previas pueden abandonarse, pero no de cualquier manera.',
+      sections: [
+        {label: 'Reglas', items: [
+          'Negocian y cambian condiciones libremente.',
+          'Te retirás ANTES de firmar — sin mala fe.',
+          'No intempestivo (a destiempo sin razón).',
+          'Retiro intempestivo con perjuicio → responsabilidad precontractual.'
+        ]}
+      ]
+    },
+    {
+      title: 'Interpretación contractual',
+      tag: 'Cuándo y cómo',
+      def: 'Para disputas. Buscar el <strong>sentido y alcance</strong> del contrato.',
+      sections: [
+        {label: 'Reglas básicas', items: [
+          'Solo se interpreta lo ambiguo o con doble sentido.',
+          'Principio <em>in claris non fit interpretatio</em>.',
+          'Interpretan partes, asesores, y el juez tiene la última palabra.'
+        ]},
+        {label: 'Reglas para REDACTAR', items: [
+          '<strong>KIS (Keep it simple)</strong>.',
+          '<strong>Win-win</strong>: rentable para ambas partes.'
+        ]},
+        {label: 'Qué hace el juez', items: [
+          '<strong>Interpretar</strong>: dar sentido.',
+          '<strong>Calificar</strong>: identificar el tipo.',
+          '<strong>Integrar</strong>: completar lo que falta.'
+        ]}
+      ]
+    },
+    {
+      title: 'Reglas del CCyCN para interpretar',
+      tag: 'Arts. 1061-1066',
+      def: 'Criterios legales de interpretación.',
+      sections: [
+        {label: 'Las 5 reglas', items: [
+          '<strong>Intención común (1061)</strong> — intención de las partes y buena fe.',
+          '<strong>Significado de palabras (1063)</strong> — sentido del uso general.',
+          '<strong>Interpretación contextual (1064)</strong> — cláusulas se interpretan unas por otras.',
+          '<strong>Fuentes (1065)</strong> — circunstancias, conducta posterior, finalidad.',
+          '<strong>Conservación (1066)</strong> — si hay duda, dar efectos al contrato.'
+        ]},
+        {label: 'Otros', items: [
+          '<strong>Buena fe</strong>: obliga a lo expresado y a lo razonable.',
+          '<strong>Equidad</strong>: cuando la ley es injusta o no ofrece solución.',
+          '<strong>Restrictiva (1062)</strong>: literalidad. NO aplica a adhesión ni consumo.'
+        ]}
+      ]
+    },
+    {
+      title: 'Modos de extinción',
+      tag: 'Cumplimiento y otros',
+      def: 'Cómo termina un contrato, además del cumplimiento normal.',
+      sections: [
+        {label: 'Cuándo operan los efectos', items: [
+          '<strong>Rescisión (ex nunc - a futuro)</strong>: bilateral o unilateral. Lo cumplido queda válido.',
+          '<strong>Revocación (ex nunc)</strong>: unilateral, a futuro. Ej., revocar un mandato.',
+          '<strong>Resolución (ex tunc - retroactiva)</strong>: siempre unilateral. Vuelven al estado anterior al contrato.'
+        ]}
+      ],
+      tip: '<strong>ex nunc</strong> = a futuro. <strong>ex tunc</strong> = retroactivo.'
+    }
+  ],
+  flashcards: [
+    {q: 'Consentimiento vs asentimiento', a: 'Consentimiento: ambas negocian (oferta+aceptación). Asentimiento: aceptás lo predispuesto sin negociar (adhesión).'},
+    {q: '¿Qué pasa si cambiás algo en la aceptación?', a: 'Se convierte en CONTRAOFERTA. La aceptación debe ser pura.'},
+    {q: '¿El silencio es aceptación?', a: 'En general NO. Excepciones: deber de responder, práctica previa, cláusula expresa.'},
+    {q: '¿Cuándo abandonar las tratativas?', a: 'En cualquier momento ANTES de firmar, sin mala fe y sin que sea intempestivo.'},
+    {q: 'In claris non fit interpretatio', a: 'En lo claro no hay interpretación. Solo se interpretan cláusulas ambiguas.'},
+    {q: '3 cosas que hace el juez con un contrato', a: 'Interpretar (dar sentido), Calificar (identificar tipo), Integrar (completar lo que falta).'},
+    {q: 'Las 5 reglas de interpretación CCyCN', a: 'Intención común (1061), significado de palabras (1063), contextual (1064), fuentes/conducta (1065), conservación (1066).'},
+    {q: 'Rescisión, revocación y resolución', a: 'Rescisión y revocación: ex nunc (a futuro). Resolución: ex tunc (retroactivo). Revocación siempre unilateral.'}
+  ],
+  quiz: [
+    {q: 'Te ofrecen un auto a $10M. Decís "lo acepto pero a $9M". Es:', opts: ['Aceptación con condición', 'Contraoferta', 'Renuncia', 'Rescisión'], correct: 1, explain: 'Si modificás algo, es CONTRAOFERTA. La aceptación pura no cambia nada.'},
+    {q: 'No respondés a una propuesta en 30 días. ¿Hay aceptación?', opts: ['Sí, silencio acepta', 'No, salvo deber de responder o práctica previa', 'Sí si pasan 15 días', 'Solo si lo dice la propuesta'], correct: 1, explain: 'Regla general: silencio NO acepta. Excepciones: deber de responder, práctica previa, cláusula expresa.'},
+    {q: 'Resolución de un contrato:', opts: ['Solo a futuro', 'Retroactiva (ex tunc) — como si nunca hubiera existido', 'Solo para el incumplidor', 'Solo por sentencia firme'], correct: 1, explain: 'Resolución = ex tunc = retroactivo.'},
+    {q: 'Revocás un mandato. Los actos ya realizados:', opts: ['Se invalidan retroactivamente', 'Quedan válidos (ex nunc)', 'Solo si el cliente los aprueba', 'Dependen del juez'], correct: 1, explain: 'La revocación es ex nunc: lo ya hecho queda válido.'},
+    {q: 'Interpretación restrictiva (art. 1062):', opts: ['Sentido amplio', 'Literalidad', 'NO aplica a adhesión ni consumo', 'B y C'], correct: 3, explain: 'Exige literalidad PERO no se aplica a obligaciones del predisponente en adhesión ni a consumo.'}
+  ]
+},
+{
+  id: 'compraventa',
+  title: 'Compraventa',
+  titleItalic: '(en particular)',
+  subtitle: 'Inmuebles y muebles. Precio, obligaciones, pactos especiales, internacional.',
+  concepts: [
+    {
+      title: 'Definición de compraventa',
+      tag: 'Contrato base',
+      def: 'El <strong>vendedor</strong> se compromete a transferir la propiedad de una cosa, y el <strong>comprador</strong> a pagar un <strong>precio en dinero</strong>.',
+      sections: [
+        {label: 'Reglas básicas', items: [
+          'NO transfiere automáticamente la propiedad — solo OBLIGA a transferirla.',
+          'Contrato fundamental: si algo no está claro en otro oneroso, se aplican normas de compraventa.',
+          'En el CCyCN: regulado en 2 partes (INMUEBLES y MUEBLES).'
+        ]}
+      ],
+      warn: 'Si se da otra cosa a cambio (no dinero) → PERMUTA. Si no se da nada → DONACIÓN.'
+    },
+    {
+      title: 'Sujetos y restricciones',
+      tag: 'Quién puede',
+      def: 'Cualquier persona capaz puede comprar o vender, con restricciones.',
+      sections: [
+        {label: 'Restricciones', items: [
+          '<strong>Emancipados</strong>: no pueden VENDER bienes recibidos como regalo sin permiso judicial. Sí comprar.',
+          '<strong>Representación</strong>: necesitás PODER ESPECIAL para vender bien valioso. Poder general no alcanza.',
+          '<strong>Matrimonio (comunidad)</strong>: para VENDER bienes compartidos, ambos cónyuges deben acordar. Para COMPRAR, no.'
+        ]}
+      ]
+    },
+    {
+      title: 'Tipos especiales de venta',
+      tag: 'Casos',
+      def: 'Tres situaciones con reglas específicas.',
+      sections: [
+        {label: 'Variantes', items: [
+          '<strong>Bienes futuros</strong>: se pueden vender si se espera que existan.',
+          '<strong>Bienes ajenos</strong>: PERMITIDO si ambas partes lo saben. No como propios.',
+          '<strong>Bienes litigiosos/gravados</strong>: se pueden vender, con honestidad. Si miente, repara daños.'
+        ]}
+      ]
+    },
+    {
+      title: 'Compraventa de INMUEBLES — Precio',
+      tag: 'Inmuebles',
+      def: 'Reglas específicas para inmuebles.',
+      sections: [
+        {label: 'Sobre el precio', items: [
+          'Si NO se fija precio → <strong>NULO</strong>.',
+          'Se fija: por las partes, por un tercero (tasador), o referenciado a otro bien.',
+          'Sin acuerdo y sin procedimiento, interviene el juez.'
+        ]}
+      ],
+      warn: 'En MUEBLES es diferente: sin precio el contrato vale (precio de mercado). Pregunta típica de V/F.'
+    },
+    {
+      title: 'Obligaciones del vendedor y comprador',
+      tag: 'Arts. 1137-1141',
+      def: 'Obligaciones recíprocas en compraventa de inmuebles.',
+      sections: [
+        {label: 'Vendedor', items: [
+          '<strong>Entregar la cosa</strong> con accesorios y libre de oposiciones.',
+          'En inmuebles: con escritura (o boleto, también lícito).',
+          '<strong>Gastos de entrega</strong>: a su cargo salvo pacto.',
+          '<strong>Gastos de escritura</strong>: impuestos a la venta + estudio de títulos.',
+          '<strong>Gastos de propiedad</strong>: hasta la tradición.'
+        ]},
+        {label: 'Comprador', items: [
+          '<strong>Pagar el precio</strong>. Sin plazo, inmediato.',
+          '<strong>Cooperar</strong>: recibir y hacer lo razonable.',
+          '<strong>Gastos de recibo</strong>: testimonio de escritura.',
+          '<strong>Gastos de escritura</strong>: honorarios escribano + inscripción.',
+          '<strong>Gastos de propiedad</strong>: desde la tradición.'
+        ]}
+      ]
+    },
+    {
+      title: 'Forma y boleto',
+      tag: 'Inmuebles',
+      def: 'Forma y rol del boleto.',
+      sections: [
+        {label: 'Reglas', items: [
+          'Se exige ESCRITURA PÚBLICA. El boleto puede convertirse en escritura.',
+          'Antes del boleto: SIEMPRE verificar dominio.'
+        ]},
+        {label: 'Boleto vs embargo', items: [
+          'Pagó al menos el <strong>25%</strong> antes del embargo.',
+          'Boleto con fecha cierta.',
+          'Publicidad suficiente (registral o posesoria).'
+        ]},
+        {label: 'Quiebra del vendedor', items: [
+          'Si pagó 25% o más, el juez puede ordenar la escritura.'
+        ]}
+      ]
+    },
+    {
+      title: 'Pactos especiales',
+      tag: 'Cláusulas',
+      def: 'Pactos incorporables a la compraventa.',
+      sections: [
+        {label: 'Los 4', items: [
+          '<strong>Pacto de retroventa (1163)</strong>: VENDEDOR se reserva recuperar restituyendo el precio. Condición resolutoria.',
+          '<strong>Pacto de reventa (1164)</strong>: COMPRADOR se reserva devolver. Contrario al anterior.',
+          '<strong>Pacto de preferencia</strong>: si el comprador revende, el vendedor tiene PREFERENCIA. Derecho personal. 10 días para ejercer.',
+          '<strong>Venta condicional</strong>: sujeta a hecho incierto y futuro.'
+        ]},
+        {label: 'Oponibilidad', items: [
+          'Cosas registrables: oponibles si están inscritas o el tercero las conoce.',
+          'Cosas no registrables: NO oponibles a terceros de buena fe.'
+        ]}
+      ],
+      tip: 'Retroventa vs preferencia: retroventa obliga a devolver. Preferencia solo da prioridad si el comprador decide vender.'
+    },
+    {
+      title: 'Compraventa de MUEBLES',
+      tag: 'Diferencias',
+      def: 'Reglas distintas a inmuebles.',
+      sections: [
+        {label: 'Diferencias clave', items: [
+          'SIN forma específica: verbal o escrita.',
+          'Factura: prueba la operación, NO el pago. Recibo para eso. <em>No impugnada en 10 días → aceptada</em>.',
+          'Propiedad: registrables → inscripción. No registrables → posesión.',
+          'Precio: si no se establece, el contrato VALE — precio de mercado.'
+        ]}
+      ],
+      warn: 'Recordá: INMUEBLES sin precio = NULO. MUEBLES sin precio = vale, precio de plaza.'
+    },
+    {
+      title: 'Compraventa internacional e Incoterms',
+      tag: 'Comercio global',
+      def: 'Reglas internacionales de la <strong>Cámara Internacional de Comercio (CIC)</strong>.',
+      sections: [
+        {label: 'Qué definen', items: [
+          '<strong>Transferencia de gastos</strong>.',
+          '<strong>Transferencia de riesgos</strong>.',
+          '<strong>Documentación</strong>.',
+          '<strong>Entrega</strong> (directa o indirecta).'
+        ]},
+        {label: 'Ejemplos comunes', items: [
+          '<strong>FAS</strong> (Free Alongside Ship): vendedor en muelle, ahí se libera.',
+          '<strong>FOB</strong> (Free On Board): se libera cuando la mercadería sube al barco.',
+          '<strong>CIF</strong> (Cost, Insurance, Freight): vendedor cubre todo + seguro hasta puerto destino.'
+        ]}
+      ],
+      tip: 'Términos: <strong>E</strong> (EXW, vendedor solo pone disposición), <strong>F</strong> (entrega a transportista del comprador), <strong>C</strong> (vendedor contrata transporte pero no asume riesgos posteriores), <strong>D</strong> (vendedor lleva todo hasta destino).'
+    }
+  ],
+  flashcards: [
+    {q: 'Compraventa vs permuta vs donación', a: 'Compraventa: cosa por DINERO. Permuta: cosa por COSA. Donación: SIN nada a cambio.'},
+    {q: '¿Compraventa de inmueble sin precio?', a: 'NULA. (Distinto de muebles: ahí vale, precio de mercado.)'},
+    {q: 'Obligaciones del vendedor de inmueble', a: 'Entregar con accesorios y libre de oposiciones, gastos de entrega, gastos de escritura (impuestos + estudio de títulos), gastos de propiedad hasta la tradición.'},
+    {q: 'Obligaciones del comprador de inmueble', a: 'Pagar el precio, cooperar, gastos de recibo, honorarios escribano + inscripción, gastos de propiedad desde la tradición.'},
+    {q: '¿Cuánto debe pagar con boleto para protegerse de un embargo?', a: 'Al menos 25% antes del embargo, boleto con fecha cierta, publicidad suficiente.'},
+    {q: 'Retroventa vs reventa', a: 'Retroventa: el VENDEDOR se reserva recuperar. Reventa: el COMPRADOR se reserva devolver.'},
+    {q: 'Pacto de preferencia', a: 'Si el comprador revende, el vendedor tiene PREFERENCIA. Derecho personal (no se cede). 10 días desde aviso.'},
+    {q: '¿Cuándo se transfiere propiedad de muebles?', a: 'Registrables: inscripción en el registro. No registrables: posesión (entrega física).'},
+    {q: '¿Qué son los Incoterms?', a: 'Términos comerciales internacionales (CIC) que dividen costos, riesgos, documentación y entrega.'},
+    {q: '¿Qué significa FOB?', a: 'Free On Board: el vendedor se libera cuando la mercadería está cargada arriba del barco.'}
+  ],
+  quiz: [
+    {q: 'Compraventa de muebles sin precio pactado:', opts: ['Nulo', 'Vale, precio de plaza/mercado', 'Cada parte fija lo que quiere', 'El juez fija'], correct: 1, explain: 'MUEBLES sin precio: vale, precio de mercado. (INMUEBLES sin precio: NULO.)'},
+    {q: '¿Quién paga honorarios del escribano en inmuebles?', opts: ['Vendedor', 'Comprador', '50/50', 'El banco'], correct: 1, explain: 'El COMPRADOR. El vendedor paga impuestos a la venta + estudio de títulos.'},
+    {q: 'Pagaste 30% de seña con boleto y aparece un embargo. ¿Estás protegido?', opts: ['No', 'Sí, con fecha cierta y publicidad suficiente', 'Solo con nombre en registro', 'Solo si demandás en 30 días'], correct: 1, explain: 'Con 25% pagado antes del embargo + fecha cierta + publicidad, el comprador prevalece.'},
+    {q: 'Con cláusula FOB, ¿cuándo pasa el riesgo al comprador?', opts: ['Al firmar', 'En el muelle', 'Cuando sube al barco', 'En puerto destino'], correct: 2, explain: 'FOB: vendedor se libera y riesgo al comprador cuando está arriba del barco.'},
+    {q: 'Vendés con RETROVENTA. Ejercés a los 6 meses. El comprador:', opts: ['Puede negarse', 'Está obligado a devolver restituyendo el precio', 'Solo paga daños', 'Tiene 30 días para decidir'], correct: 1, explain: 'Retroventa: el comprador ESTÁ OBLIGADO a devolver. Condición resolutoria.'},
+    {q: 'Comprás una compu defectuosa. La factura no fue impugnada en 10 días:', opts: ['Solo prueba la operación', 'Se considera ACEPTADA', 'Es nula sin pago', 'Vale solo firmada'], correct: 1, explain: 'Factura no impugnada en 10 días = ACEPTADA. Presunción con prueba en contrario.'},
+    {q: 'En régimen de comunidad, ¿el cónyuge necesita acuerdo del otro para COMPRAR?', opts: ['Siempre', 'No (solo para vender bienes compartidos)', 'Solo muebles', 'Solo inmuebles caros'], correct: 1, explain: 'Para COMPRAR no hace falta acuerdo. Para VENDER bienes compartidos, sí.'}
+  ]
+},
+{
+  id: 'otros-contratos',
+  title: 'Otros contratos',
+  titleItalic: 'en particular',
+  subtitle: 'Permuta, cesión, locación, leasing, comodato.',
+  concepts: [
+    {
+      title: 'Contrato de permuta',
+      tag: 'Trueque',
+      def: '<strong>Intercambio de cosas que no son dinero</strong>. Auto por otro, inmueble por otro.',
+      sections: [
+        {label: '6 características', items: [
+          '<strong>Documento único</strong>: ahorra tiempo y costos.',
+          '<strong>Formalidad</strong>: inmueble → escritura. Cosa pequeña → informal.',
+          '<strong>Oneroso</strong>: ambos obtienen beneficios.',
+          '<strong>Bilateral</strong>: ambos tienen obligaciones.',
+          '<strong>No de consumo</strong>: relación equilibrada.',
+          '<strong>Conmutativo</strong>: ambos saben qué intercambian.'
+        ]},
+        {label: '¿Permuta o compraventa?', items: [
+          'Si SALDO en dinero > valor de la cosa menor → <strong>COMPRAVENTA</strong>.',
+          'Si SALDO < valor cosa menor → <strong>PERMUTA</strong>.',
+          'Si SALDO = valor → COMPRAVENTA.'
+        ]}
+      ],
+      example: 'Casa $200k + auto $50k (saldo $150k): COMPRAVENTA. Casa $200k + auto $150k (saldo $50k): PERMUTA. Casa $200k + auto $100k (saldo $100k): COMPRAVENTA.',
+      tip: 'Los sujetos se llaman <strong>permutantes</strong> (no comprador/vendedor). En lo demás, normas de compraventa supletoriamente.'
+    },
+    {
+      title: 'Contrato de cesión',
+      tag: 'Transmisión',
+      def: 'Una persona (<strong>cedente</strong>) transfiere a otra (<strong>cesionario</strong>) un <strong>derecho</strong>.',
+      sections: [
+        {label: 'Reglas', items: [
+          'Es oneroso.',
+          'Se aplican reglas de compraventa, permuta o donación según la contraprestación: dinero / cosa / nada.',
+          'Se ceden derechos posesorios, hereditarios, etc.'
+        ]}
+      ]
+    },
+    {
+      title: 'Contrato de locación',
+      tag: 'Alquiler',
+      def: 'Alquiler de COSAS (no servicios). El <strong>locador</strong> da el uso de una cosa al <strong>locatario</strong> a cambio de un <strong>canon locativo</strong>.',
+      sections: [
+        {label: 'Reglas básicas', items: [
+          '<strong>Forma</strong>: por escrito, con firmas certificadas.',
+          '<strong>Condiciones libres</strong>: índice de ajuste, moneda.',
+          '<strong>Objeto</strong>: cosa presente o futura en el comercio.',
+          '<strong>Destino</strong>: respetar el uso pactado. Vivienda no se usa para kiosco.',
+          '<strong>Subarriendo</strong>: permitido salvo prohibición.'
+        ]},
+        {label: 'Obligaciones', items: [
+          '<strong>Locador</strong>: entregar en condiciones, libre de ocupantes.',
+          '<strong>Locatario</strong>: pagar puntualmente.'
+        ]}
+      ]
+    },
+    {
+      title: 'Régimen de mejoras en locación',
+      tag: 'Quién paga',
+      def: 'El locatario puede mejorar, salvo prohibición.',
+      sections: [
+        {label: 'Tipos de mejora', items: [
+          '<strong>Necesarias</strong>: el locatario reclama el valor al locador.',
+          '<strong>Útiles o de lujo</strong>: NO reclamable. A favor del propietario.',
+          'Si pusiste rejas: no reembolso, pero podés retirarlas.'
+        ]}
+      ],
+      warn: 'No puede hacer mejoras que alteren la cosa o si fue interpelado a restituir.'
+    },
+    {
+      title: 'Leasing',
+      tag: 'Art. 1227',
+      def: 'Combina <strong>locación con opción de compra</strong>. Pagás canon mensual y al final podés comprar.',
+      sections: [
+        {label: 'Características', items: [
+          'Objeto amplio: inmuebles, muebles, patentes, software.',
+          'Canon acordado por las partes.',
+          'Opción de compra clara o determinable.',
+          'Inmuebles: escritura y registro para oponibilidad.'
+        ]},
+        {label: 'Normas aplicables (mixto)', items: [
+          'Durante LOCACIÓN: normas de locación.',
+          'Al ejercer OPCIÓN: normas de compraventa.'
+        ]}
+      ]
+    },
+    {
+      title: 'Contrato de comodato',
+      tag: 'Préstamo gratuito',
+      def: '<strong>Préstamo de uso gratuito</strong>. Una persona presta una cosa sin pago.',
+      sections: [
+        {label: 'Características', items: [
+          '<strong>Gratuito</strong> — es la clave.',
+          '<strong>Objeto</strong>: cosas NO fungibles (no sustituibles). Muebles o inmuebles.'
+        ]},
+        {label: 'Diferencias con locación', items: [
+          'Comodato: solo USO. Locación: uso, goce y disfrute (incluye frutos).',
+          'Comodato GRATUITO. Locación con canon.'
+        ]},
+        {label: 'Comodatario (recibe)', items: [
+          'Usar como acordado, cubrir gastos necesarios.',
+          'Responde por pérdida INCLUSO caso fortuito (más estricto que locación).',
+          'Devolver en plazo. Sin plazo, el comodante pide cuando quiere.'
+        ]},
+        {label: 'Comodante (presta)', items: [
+          'Entregar en lugar y momento pactado.',
+          'Responder por daños de defectos.',
+          'Reembolsar gastos extraordinarios.'
+        ]}
+      ],
+      example: 'Te dan módem gratis con el internet. Lo usás mientras tengas el servicio y después lo devolvés. Comodato.'
+    }
+  ],
+  flashcards: [
+    {q: '¿Cuándo es permuta y cuándo compraventa?', a: 'Saldo > valor cosa menor → COMPRAVENTA. Saldo < valor menor → PERMUTA. Saldo = valor → COMPRAVENTA.'},
+    {q: '¿Cómo se llaman las partes en la permuta?', a: 'PERMUTANTES. Si hay evicción, el perjudicado puede recuperar lo dado o su valor + daños.'},
+    {q: '¿Qué es la cesión?', a: 'Cedente transfiere a cesionario un derecho. Oneroso. Aplican reglas de compraventa, permuta o donación según contraprestación.'},
+    {q: 'Diferencia locación vs comodato', a: 'Locación: oneroso, da uso/goce/disfrute (incluye frutos). Comodato: GRATUITO, solo da uso.'},
+    {q: 'Mejoras en locación', a: 'Necesarias: reclamables. Útiles o de lujo: no. Pueden retirarse si no alteran sustancialmente la cosa.'},
+    {q: '¿Qué es el leasing?', a: 'Locación con opción de compra. Durante locación: normas de locación. Al ejercer opción: normas de compraventa.'},
+    {q: 'Obligaciones del comodatario', a: 'Usar como acordado, cubrir gastos necesarios, responder por pérdida INCLUSO caso fortuito, devolver en plazo (sin plazo, cuando el comodante pida).'}
+  ],
+  quiz: [
+    {q: 'Cambiás tu casa de $300k por un auto de $50k. La diferencia ($250k) la paga el otro en efectivo. Es:', opts: ['Permuta', 'Compraventa (saldo > valor cosa menor)', 'Donación', 'Cesión'], correct: 1, explain: 'Saldo en dinero ($250k) MAYOR al valor de la cosa menor ($50k) → COMPRAVENTA.'},
+    {q: 'Alquilás una vivienda y la usás para poner un kiosco. Vos:', opts: ['Sin problema, pagás alquiler', 'Violás el destino pactado', 'Necesitás solo aviso', 'Te subis al canon comercial automático'], correct: 1, explain: 'Hay que respetar el DESTINO pactado. Vivienda no se usa para comercio sin acuerdo.'},
+    {q: 'Pintaste las paredes del local alquilado (no necesario). ¿Podés reclamar el costo?', opts: ['Sí, mejora útil = reembolso', 'No, las útiles no se reclaman al locador', 'Solo si lo informaste', 'Solo el 50%'], correct: 1, explain: 'Mejoras ÚTILES o de lujo no se reclaman: quedan a favor del propietario.'},
+    {q: 'En leasing, durante la etapa antes de la opción de compra, aplican normas de:', opts: ['Compraventa', 'Locación', 'Comodato', 'Fideicomiso'], correct: 1, explain: 'Durante locación: normas de locación. Al ejercer opción: compraventa.'},
+    {q: 'Te prestan un libro gratis. Por caso fortuito (incendio en tu casa) se quema. Vos:', opts: ['No respondés (fuerza mayor)', 'Respondés (en comodato responde incluso por caso fortuito)', 'Solo si tenías seguro', 'Solo si la firma fue ante escribano'], correct: 1, explain: 'En comodato el comodatario responde INCLUSO por caso fortuito. Más estricto que la locación.'},
+    {q: 'En permuta de inmuebles, ¿qué forma se requiere?', opts: ['Verbal', 'Escritura pública', 'Boleto privado basta', 'Acta notarial simple'], correct: 1, explain: 'Permuta de inmuebles requiere ESCRITURA PÚBLICA (igual que compraventa de inmuebles).'},
+    {q: 'En contrato de comodato sin plazo determinado, el comodante:', opts: ['No puede pedir la cosa por 1 año', 'Puede pedirla en cualquier momento', 'Solo si paga indemnización', 'Solo cuando el comodatario quiera'], correct: 1, explain: 'Sin plazo, el comodante puede pedir la cosa cuando quiera. Diferencia importante con la locación.'}
+  ]
+}
+];
+
+// ============================================================
+// LÓGICA DE LA APP
+// ============================================================
+const state = {
+  currentModuleId: 'home',
+  currentTab: 'aprender',
+  flashIndex: 0,
+  flashFlipped: false,
+  quizState: 'intro',
+  quizCurrent: 0,
+  quizAnswered: false,
+  quizSelected: -1,
+  quizScore: 0,
+  quizAnswers: []
+};
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const main = $('#main');
+const navList = $('#navList');
+
+// ---------- NAV ----------
+function buildNav() {
+  navList.innerHTML = '';
+  const home = document.createElement('li');
+  home.className = 'nav-item' + (state.currentModuleId === 'home' ? ' active' : '');
+  home.innerHTML = '<span class="nav-num">00</span><span>Inicio</span>';
+  home.onclick = () => navigate('home');
+  navList.appendChild(home);
+
+  MODULES.forEach((m, i) => {
+    const li = document.createElement('li');
+    li.className = 'nav-item' + (state.currentModuleId === m.id ? ' active' : '');
+    const num = String(i + 1).padStart(2, '0');
+    li.innerHTML = '<span class="nav-num">' + num + '</span><span>' + m.title + ' <em style="color:inherit;opacity:.7;font-style:italic">' + m.titleItalic + '</em></span>';
+    li.onclick = () => navigate(m.id);
+    navList.appendChild(li);
+  });
+}
+
+function navigate(id) {
+  state.currentModuleId = id;
+  state.currentTab = 'aprender';
+  state.flashIndex = 0;
+  state.flashFlipped = false;
+  state.quizState = 'intro';
+  state.quizCurrent = 0;
+  state.quizAnswered = false;
+  state.quizScore = 0;
+  state.quizAnswers = [];
+  buildNav();
+  render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (window.innerWidth < 880) $('#sidebar').classList.remove('open');
+}
+
+// ---------- RENDER ----------
+function render() {
+  if (state.currentModuleId === 'home') {
+    renderHome();
+    return;
+  }
+  const m = MODULES.find(x => x.id === state.currentModuleId);
+  if (!m) { renderHome(); return; }
+  renderModule(m);
+}
+
+function renderHome() {
+  let html = '<div class="breadcrumb"><span>00</span> · INICIO</div>';
+  html += '<div class="intro-hero fade-in"><h2>Lex <em>Civilis</em></h2><p>Tu campo de entrenamiento para <strong>Obligaciones y Contratos</strong>. Once módulos con explicaciones simples, ejemplos prácticos, flashcards y quizzes tipo parcial. Todo el material de la cursada destilado, ordenado para memorizar lo que importa.</p><div class="quote">"Pacta sunt servanda" — los pactos están para cumplirse.</div></div>';
+  html += '<div class="module-grid">';
+  MODULES.forEach((m, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    const concepts = m.concepts.length;
+    const flashes = m.flashcards.length;
+    const quizN = m.quiz.length;
+    html += '<div class="module-tile fade-in" onclick="navigate(\'' + m.id + '\')">';
+    html += '<div class="module-tile-num">UNIDAD ' + num + '</div>';
+    html += '<div class="module-tile-title">' + m.title + ' <em style="font-style:italic;color:var(--gold)">' + m.titleItalic + '</em></div>';
+    html += '<div class="module-tile-desc">' + m.subtitle + '</div>';
+    html += '<div class="module-tile-meta"><span>' + concepts + ' temas</span><span>' + flashes + ' flash · ' + quizN + ' quiz</span></div>';
+    html += '</div>';
+  });
+  html += '</div>';
+  html += '<div class="divider-ornament">⁕ ⁕ ⁕</div>';
+  html += '<div class="concept-card fade-in" style="margin-top:24px"><div class="concept-header"><div class="concept-title">¿Cómo estudiar con esto?</div><div class="concept-tag">Método</div></div>';
+  html += '<div class="concept-def">Tres modos por módulo. Repetilos hasta que cantes los conceptos sin pensar.</div>';
+  html += '<div class="mindmap"><div class="mindmap-item"><strong>Aprender</strong> — tarjetas con definición, sección, ejemplo, truco y ojo. Pasada lenta de comprensión.</div>';
+  html += '<div class="mindmap-item"><strong>Flashcards</strong> — pregunta + respuesta. Click o tecla espacio para girar. Pasada rápida de memoria.</div>';
+  html += '<div class="mindmap-item"><strong>Quiz</strong> — multiple choice tipo parcial UADE. Te dice por qué la respuesta es esa.</div>';
+  html += '<div class="mindmap-item sub">Atajos: <strong>←</strong> <strong>→</strong> navegar entre flashcards · <strong>espacio</strong> dar vuelta · <strong>esc</strong> volver al inicio</div></div></div>';
+  main.innerHTML = html;
+}
+
+function renderModule(m) {
+  let html = '<div class="breadcrumb"><span>UNIDAD</span> ' + getModuleNum(m.id) + ' · ' + m.title.toUpperCase() + '</div>';
+  html += '<h1 class="page-title fade-in">' + m.title + ' <em>' + m.titleItalic + '</em></h1>';
+  html += '<p class="page-subtitle fade-in">' + m.subtitle + '</p>';
+  html += '<div class="tabs">';
+  html += '<button class="tab' + (state.currentTab === 'aprender' ? ' active' : '') + '" onclick="setTab(\'aprender\')">Aprender <span class="tab-count">' + m.concepts.length + '</span></button>';
+  html += '<button class="tab' + (state.currentTab === 'flash' ? ' active' : '') + '" onclick="setTab(\'flash\')">Flashcards <span class="tab-count">' + m.flashcards.length + '</span></button>';
+  html += '<button class="tab' + (state.currentTab === 'quiz' ? ' active' : '') + '" onclick="setTab(\'quiz\')">Quiz <span class="tab-count">' + m.quiz.length + '</span></button>';
+  html += '</div>';
+  html += '<div id="tabContent"></div>';
+  main.innerHTML = html;
+  renderTabContent(m);
+}
+
+function getModuleNum(id) {
+  const idx = MODULES.findIndex(x => x.id === id);
+  return String(idx + 1).padStart(2, '0');
+}
+
+function setTab(tab) {
+  state.currentTab = tab;
+  state.flashIndex = 0;
+  state.flashFlipped = false;
+  state.quizState = 'intro';
+  state.quizCurrent = 0;
+  state.quizAnswered = false;
+  state.quizScore = 0;
+  state.quizAnswers = [];
+  const m = MODULES.find(x => x.id === state.currentModuleId);
+  render();
+}
+
+function renderTabContent(m) {
+  const tc = $('#tabContent');
+  if (state.currentTab === 'aprender') renderAprender(m, tc);
+  else if (state.currentTab === 'flash') renderFlash(m, tc);
+  else if (state.currentTab === 'quiz') renderQuiz(m, tc);
+}
+
+// ---------- APRENDER ----------
+function renderAprender(m, tc) {
+  let html = '';
+  m.concepts.forEach((c, i) => {
+    html += '<div class="concept-card fade-in">';
+    html += '<div class="concept-header"><div class="concept-title">' + c.title + '</div>';
+    if (c.tag) html += '<div class="concept-tag">' + c.tag + '</div>';
+    html += '</div>';
+    html += '<div class="concept-def">' + c.def + '</div>';
+    if (c.sections) {
+      c.sections.forEach(s => {
+        html += '<div class="concept-section"><div class="concept-section-label">' + s.label + '</div><ul>';
+        s.items.forEach(it => { html += '<li>' + it + '</li>'; });
+        html += '</ul></div>';
+      });
+    }
+    if (c.example) html += '<div class="example-box">' + c.example + '</div>';
+    if (c.tip) html += '<div class="tip-box">' + c.tip + '</div>';
+    if (c.warn) html += '<div class="warn-box">' + c.warn + '</div>';
+    html += '</div>';
+  });
+  tc.innerHTML = html;
+}
+
+// ---------- FLASHCARDS ----------
+function renderFlash(m, tc) {
+  const total = m.flashcards.length;
+  const idx = state.flashIndex;
+  const card = m.flashcards[idx];
+  const pct = ((idx + 1) / total) * 100;
+  let html = '<div class="flashcard-controls">';
+  html += '<div class="flashcard-counter"><strong>' + (idx + 1) + '</strong> / ' + total + '</div>';
+  html += '<div class="flashcard-progress"><div class="flashcard-progress-bar" style="width:' + pct + '%"></div></div>';
+  html += '<div class="flashcard-counter">' + Math.round(pct) + '%</div>';
+  html += '</div>';
+  html += '<div class="flashcard-wrap"><div class="flashcard' + (state.flashFlipped ? ' flipped' : '') + '" onclick="flipFlash()">';
+  html += '<div class="flashcard-face front"><div class="flashcard-label">Pregunta</div><div class="flashcard-question">' + card.q + '</div><div class="flashcard-hint">Click o presioná espacio para revelar</div></div>';
+  html += '<div class="flashcard-face back"><div class="flashcard-label">Respuesta</div><div class="flashcard-answer">' + card.a + '</div><div class="flashcard-hint">Click para volver</div></div>';
+  html += '</div></div>';
+  html += '<div class="flashcard-nav">';
+  html += '<button class="btn" onclick="prevFlash()"' + (idx === 0 ? ' disabled' : '') + '>← Anterior</button>';
+  html += '<button class="btn btn-primary" onclick="flipFlash()">' + (state.flashFlipped ? 'Mostrar pregunta' : 'Revelar respuesta') + '</button>';
+  html += '<button class="btn" onclick="nextFlash()"' + (idx === total - 1 ? ' disabled' : '') + '>Siguiente →</button>';
+  html += '</div>';
+  tc.innerHTML = html;
+}
+
+function flipFlash() {
+  state.flashFlipped = !state.flashFlipped;
+  const m = MODULES.find(x => x.id === state.currentModuleId);
+  renderFlash(m, $('#tabContent'));
+}
+function nextFlash() {
+  const m = MODULES.find(x => x.id === state.currentModuleId);
+  if (state.flashIndex < m.flashcards.length - 1) {
+    state.flashIndex++;
+    state.flashFlipped = false;
+    renderFlash(m, $('#tabContent'));
+  }
+}
+function prevFlash() {
+  if (state.flashIndex > 0) {
+    state.flashIndex--;
+    state.flashFlipped = false;
+    const m = MODULES.find(x => x.id === state.currentModuleId);
+    renderFlash(m, $('#tabContent'));
+  }
+}
+
+// ---------- QUIZ ----------
+function renderQuiz(m, tc) {
+  if (state.quizState === 'intro') {
+    let html = '<div class="quiz-intro fade-in"><h3>Quiz · <em>' + m.title + '</em></h3>';
+    html += '<p>' + m.quiz.length + ' preguntas tipo parcial. Cada una con su explicación. Sin trampa, sin trucos.</p>';
+    html += '<div class="quiz-stats"><div><strong>' + m.quiz.length + '</strong>preguntas</div><div><strong>' + Math.ceil(m.quiz.length * 1.5) + '</strong>min aprox</div><div><strong>~70%</strong>aprobar</div></div>';
+    html += '<button class="btn btn-gold" onclick="startQuiz()">Empezar quiz →</button></div>';
+    tc.innerHTML = html;
+    return;
+  }
+  if (state.quizState === 'result') {
+    const score = state.quizScore;
+    const total = m.quiz.length;
+    const pct = Math.round((score / total) * 100);
+    const msg = pct >= 90 ? '¡Excelente! Tenés el tema dominado.' : pct >= 70 ? 'Aprobás. Repasá los errores y volvé.' : pct >= 50 ? 'Casi. Falta un poco de repaso.' : 'Hay que volver a las flashcards y los conceptos.';
+    let html = '<div class="quiz-result fade-in"><h3>Resultado <em>final</em></h3>';
+    html += '<div class="quiz-result-score">' + score + '<span>/' + total + '</span></div>';
+    html += '<p>' + msg + ' · <strong style="color:var(--gold)">' + pct + '%</strong></p>';
+    html += '<div style="display:flex;gap:12px;justify-content:center">';
+    html += '<button class="btn btn-primary" onclick="restartQuiz()">Reintentar</button>';
+    html += '<button class="btn" onclick="setTab(\'aprender\')">Repasar conceptos</button>';
+    html += '<button class="btn" onclick="setTab(\'flash\')">Flashcards</button>';
+    html += '</div></div>';
+    tc.innerHTML = html;
+    return;
+  }
+  // running
+  const q = m.quiz[state.quizCurrent];
+  const num = String(state.quizCurrent + 1).padStart(2, '0');
+  let html = '<div class="quiz-question fade-in">';
+  html += '<div class="quiz-q-num">PREGUNTA ' + num + ' / ' + String(m.quiz.length).padStart(2, '0') + '</div>';
+  html += '<div class="quiz-q-text">' + q.q + '</div>';
+  html += '<div class="quiz-options">';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.opts.forEach((opt, i) => {
+    let cls = 'quiz-option';
+    if (state.quizAnswered) {
+      cls += ' disabled';
+      if (i === q.correct) cls += ' correct';
+      else if (i === state.quizSelected) cls += ' wrong';
+    }
+    html += '<div class="' + cls + '"' + (state.quizAnswered ? '' : ' onclick="answerQuiz(' + i + ')"') + '>';
+    html += '<div class="quiz-letter">' + letters[i] + '</div><div>' + opt + '</div></div>';
+  });
+  html += '</div>';
+  if (state.quizAnswered) {
+    html += '<div class="quiz-explain"><strong>Explicación</strong>' + q.explain + '</div>';
+  }
+  html += '<div class="quiz-actions"><div class="quiz-score">Score: <strong>' + state.quizScore + '</strong> / ' + (state.quizCurrent + (state.quizAnswered ? 1 : 0)) + '</div>';
+  if (state.quizAnswered) {
+    if (state.quizCurrent < m.quiz.length - 1) {
+      html += '<button class="btn btn-primary" onclick="nextQuiz()">Siguiente →</button>';
+    } else {
+      html += '<button class="btn btn-gold" onclick="finishQuiz()">Ver resultado →</button>';
+    }
+  }
+  html += '</div></div>';
+  tc.innerHTML = html;
+}
+
+function startQuiz() { state.quizState = 'running'; state.quizCurrent = 0; state.quizAnswered = false; state.quizScore = 0; const m = MODULES.find(x => x.id === state.currentModuleId); renderQuiz(m, $('#tabContent')); }
+function answerQuiz(i) {
+  if (state.quizAnswered) return;
+  const m = MODULES.find(x => x.id === state.currentModuleId);
+  state.quizSelected = i;
+  state.quizAnswered = true;
+  if (i === m.quiz[state.quizCurrent].correct) state.quizScore++;
+  renderQuiz(m, $('#tabContent'));
+}
+function nextQuiz() { state.quizCurrent++; state.quizAnswered = false; state.quizSelected = -1; const m = MODULES.find(x => x.id === state.currentModuleId); renderQuiz(m, $('#tabContent')); }
+function finishQuiz() { state.quizState = 'result'; const m = MODULES.find(x => x.id === state.currentModuleId); renderQuiz(m, $('#tabContent')); }
+function restartQuiz() { startQuiz(); }
+
+// ---------- SEARCH ----------
+function searchAll(q) {
+  q = q.toLowerCase().trim();
+  if (!q) return [];
+  const results = [];
+  MODULES.forEach(m => {
+    m.concepts.forEach(c => {
+      const text = (c.title + ' ' + c.def + ' ' + (c.tag || '') + ' ' + (c.example || '') + ' ' + (c.tip || '') + ' ' + (c.warn || '')).toLowerCase();
+      if (text.includes(q)) {
+        results.push({moduleId: m.id, moduleTitle: m.title, cat: 'Concepto', title: c.title, snippet: c.def.replace(/<[^>]+>/g, '').substring(0, 140) + '...'});
+      }
+    });
+    m.flashcards.forEach(f => {
+      if ((f.q + ' ' + f.a).toLowerCase().includes(q)) {
+        results.push({moduleId: m.id, moduleTitle: m.title, cat: 'Flashcard', title: f.q, snippet: f.a.substring(0, 140) + '...'});
+      }
+    });
+  });
+  return results.slice(0, 20);
+}
+
+function renderSearchResults(q) {
+  const results = searchAll(q);
+  if (!q.trim()) { render(); return; }
+  let html = '<div class="breadcrumb"><span>BUSCAR</span> · "' + q + '" · ' + results.length + ' resultado(s)</div>';
+  html += '<h1 class="page-title fade-in">Resultados</h1>';
+  html += '<p class="page-subtitle">Encontrados en conceptos y flashcards de los 11 módulos.</p>';
+  if (results.length === 0) {
+    html += '<div class="concept-card"><div class="concept-def">No se encontró nada. Probá con palabras más cortas o distintas.</div></div>';
+  } else {
+    results.forEach(r => {
+      html += '<div class="search-result" onclick="navigate(\'' + r.moduleId + '\')">';
+      html += '<div class="search-result-cat">' + r.cat + ' · ' + r.moduleTitle + '</div>';
+      html += '<div class="search-result-title">' + r.title + '</div>';
+      html += '<div class="search-result-snippet">' + r.snippet + '</div></div>';
+    });
+  }
+  main.innerHTML = html;
+}
+
+// ---------- LISTENERS ----------
+$('#searchInput').addEventListener('input', (e) => {
+  const v = e.target.value;
+  if (v.trim().length === 0) render();
+  else renderSearchResults(v);
+});
+
+$('#mobileToggle').addEventListener('click', () => {
+  $('#sidebar').classList.toggle('open');
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (state.currentTab === 'flash' && state.currentModuleId !== 'home') {
+    if (e.key === 'ArrowRight') { nextFlash(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { prevFlash(); e.preventDefault(); }
+    if (e.key === ' ') { flipFlash(); e.preventDefault(); }
+  }
+  if (e.key === 'Escape') { navigate('home'); }
+});
+
+// ---------- INIT ----------
+buildNav();
+render();
+
+</script>
+</body>
+</html>
